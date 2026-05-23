@@ -5,12 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🐾 Pet Shop Pro - Sistema Completo</title>
     
-    <!-- BIBLIOTECAS PREMIUM -->
     <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.45.1/dist/apexcharts.min.js"></script>
     <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
@@ -22,15 +20,9 @@
             --red: #f5576c;
             --blue: #4facfe;
             --green: #00d2ff;
-            --gold: #ffd700;
             --border: rgba(255,255,255,0.05);
             --text: rgba(255,255,255,0.5);
             --gradient-1: linear-gradient(135deg, #f093fb, #f5576c);
-            --gradient-2: linear-gradient(135deg, #4facfe, #00f2fe);
-            --gradient-3: linear-gradient(135deg, #43e97b, #38f9d7);
-            --gradient-4: linear-gradient(135deg, #fa709a, #fee140);
-            --shadow-glow: 0 0 40px rgba(240,147,251,0.15);
-            --glass: rgba(255,255,255,0.03);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -51,7 +43,7 @@
             pointer-events: none;
         }
 
-        /* ============ TELA DE LOGIN ============ */
+        /* ============ LOGIN ============ */
         .login-screen {
             position: relative;
             z-index: 1;
@@ -71,16 +63,6 @@
             width: 100%;
             max-width: 460px;
             box-shadow: 0 30px 70px rgba(0,0,0,0.6);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .login-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: var(--gradient-1);
         }
 
         .login-logo {
@@ -93,7 +75,6 @@
             justify-content: center;
             font-size: 38px;
             animation: floatLogo 3s ease-in-out infinite;
-            box-shadow: var(--shadow-glow);
         }
 
         @keyframes floatLogo {
@@ -128,16 +109,8 @@
             text-align: center;
         }
 
-        .demo-info p {
-            font-size: 12px;
-            color: var(--text);
-            margin: 3px 0;
-        }
-
-        .demo-info strong {
-            color: #f093fb;
-            font-weight: 700;
-        }
+        .demo-info p { font-size: 12px; color: var(--text); margin: 3px 0; }
+        .demo-info strong { color: #f093fb; font-weight: 700; }
 
         .tabs {
             display: flex;
@@ -164,11 +137,10 @@
         .tab.active {
             background: var(--gradient-1);
             color: #fff;
-            box-shadow: 0 5px 20px rgba(240,147,251,0.3);
         }
 
-        .tab-content { display: none; animation: fadeIn 0.3s ease; }
-        .tab-content.active { display: block; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -178,9 +150,7 @@
         .input-group { margin-bottom: 18px; }
 
         .input-group label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            display: block;
             margin-bottom: 8px;
             color: rgba(255,255,255,0.6);
             font-size: 12px;
@@ -204,12 +174,9 @@
         .input-group input:focus {
             outline: none;
             border-color: #f093fb;
-            box-shadow: 0 0 20px rgba(240,147,251,0.1);
         }
 
-        .input-group input::placeholder {
-            color: rgba(255,255,255,0.2);
-        }
+        .input-group input::placeholder { color: rgba(255,255,255,0.2); }
 
         .btn {
             width: 100%;
@@ -228,10 +195,7 @@
             font-family: 'Inter', sans-serif;
         }
 
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(240,147,251,0.4);
-        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(240,147,251,0.4); }
 
         .msg {
             padding: 12px;
@@ -247,11 +211,11 @@
         .msg.success { background: rgba(76,175,80,0.15); color: #4caf50; border: 1px solid rgba(76,175,80,0.3); }
         .msg.error { background: rgba(244,67,54,0.15); color: #f44336; border: 1px solid rgba(244,67,54,0.3); }
 
-        /* ============ SIDEBAR ============ */
+        /* SIDEBAR */
         .app-screen { display: none; }
 
         .sidebar {
-            width: 300px;
+            width: 280px;
             background: rgba(8,8,16,0.95);
             backdrop-filter: blur(30px);
             border-right: 1px solid var(--border);
@@ -263,31 +227,29 @@
         }
 
         .sidebar-header {
-            padding: 30px 25px;
+            padding: 25px 20px;
             border-bottom: 1px solid var(--border);
         }
 
         .sidebar-logo {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 15px;
         }
 
         .logo-icon-wrap {
-            width: 50px; height: 50px;
+            width: 45px; height: 45px;
             background: var(--gradient-1);
-            border-radius: 16px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
-            animation: floatLogo 3s ease-in-out infinite;
-            box-shadow: var(--shadow-glow);
+            font-size: 24px;
         }
 
         .logo-text {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
@@ -298,39 +260,34 @@
         .user-mini-card {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 16px;
-            background: var(--glass);
+            gap: 12px;
+            padding: 14px;
+            background: rgba(255,255,255,0.03);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 16px;
         }
 
         .user-avatar {
-            width: 48px; height: 48px;
-            border-radius: 14px;
+            width: 42px; height: 42px;
+            border-radius: 12px;
             background: var(--gradient-1);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 20px;
+            font-size: 18px;
         }
 
-        .user-info { flex: 1; }
-        .user-name { font-weight: 700; font-size: 14px; }
-        .user-role { font-size: 11px; color: #4caf50; font-weight: 600; }
+        .user-name { font-weight: 700; font-size: 13px; }
+        .user-role { font-size: 10px; color: #4caf50; font-weight: 600; }
 
-        .sidebar-nav {
-            flex: 1;
-            padding: 20px 15px;
-            overflow-y: auto;
-        }
+        .sidebar-nav { flex: 1; padding: 15px 12px; overflow-y: auto; }
 
         .nav-section-title {
             font-size: 9px;
             letter-spacing: 3px;
             color: rgba(255,255,255,0.25);
-            padding: 20px 15px 10px;
+            padding: 18px 12px 8px;
             font-weight: 800;
             text-transform: uppercase;
         }
@@ -338,14 +295,14 @@
         .nav-item {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 15px 18px;
+            gap: 12px;
+            padding: 13px 15px;
             color: var(--text);
-            border-radius: 16px;
-            margin-bottom: 5px;
+            border-radius: 14px;
+            margin-bottom: 4px;
             cursor: pointer;
             transition: all 0.3s;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             border: 1px solid transparent;
             background: transparent;
@@ -353,13 +310,7 @@
             text-align: left;
         }
 
-        .nav-item:hover {
-            background: var(--glass);
-            color: #fff;
-            border-color: rgba(255,255,255,0.06);
-            transform: translateX(5px);
-        }
-
+        .nav-item:hover { background: rgba(255,255,255,0.03); color: #fff; }
         .nav-item.active {
             background: linear-gradient(135deg, rgba(240,147,251,0.2), rgba(245,87,108,0.1));
             color: #fff;
@@ -367,432 +318,326 @@
         }
 
         .nav-icon-box {
-            width: 42px; height: 42px;
-            border-radius: 14px;
+            width: 38px; height: 38px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             background: rgba(255,255,255,0.04);
         }
 
-        .nav-item.active .nav-icon-box {
-            background: var(--gradient-1);
-        }
+        .nav-item.active .nav-icon-box { background: var(--gradient-1); }
 
         .sidebar-footer {
-            padding: 20px 25px;
+            padding: 15px 20px;
             border-top: 1px solid var(--border);
         }
 
         .btn-logout {
             width: 100%;
-            padding: 14px;
+            padding: 12px;
             background: rgba(255,71,87,0.08);
             color: #ff4757;
             border: 1px solid rgba(255,71,87,0.2);
-            border-radius: 14px;
+            border-radius: 12px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             font-family: 'Inter', sans-serif;
         }
 
-        .btn-logout:hover {
-            background: rgba(255,71,87,0.15);
-            border-color: rgba(255,71,87,0.5);
-        }
-
-        /* MAIN CONTENT */
         .main-content {
-            margin-left: 300px;
-            padding: 30px 35px;
+            margin-left: 280px;
+            padding: 25px 30px;
             position: relative;
             z-index: 1;
             min-height: 100vh;
         }
 
-        .section { display: none; animation: fadeUp 0.5s ease; }
-        .section.active { display: block; }
+        .section { display: none; }
+        .section.active { display: block; animation: fadeUp 0.4s ease; }
+        .cliente-section { display: none; }
+        .cliente-section.active { display: block; animation: fadeUp 0.4s ease; }
 
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .page-title {
-            font-size: 34px;
+            font-size: 30px;
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
-        /* STATS */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
         }
 
         .stat-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 28px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(240,147,251,0.3);
+            border-radius: 18px;
+            padding: 22px;
         }
 
         .stat-card::before {
             content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 2px;
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-1);
+            margin-bottom: 15px;
+            border-radius: 1px;
         }
 
-        .stat-card:nth-child(1)::before { background: var(--gradient-1); }
-        .stat-card:nth-child(2)::before { background: var(--gradient-2); }
-        .stat-card:nth-child(3)::before { background: var(--gradient-3); }
-        .stat-card:nth-child(4)::before { background: var(--gradient-4); }
+        .stat-value { font-size: 30px; font-weight: 900; margin-bottom: 3px; }
+        .stat-label { color: var(--text); font-size: 10px; text-transform: uppercase; letter-spacing: 2px; }
 
-        .stat-value {
-            font-size: 34px;
-            font-weight: 900;
-            margin: 10px 0 5px;
-        }
-
-        .stat-label {
-            color: var(--text);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* CHARTS */
         .charts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
         }
 
         .chart-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 28px;
+            border-radius: 18px;
+            padding: 22px;
         }
 
-        .chart-title {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .chart-body { height: 350px; }
+        .chart-title { font-size: 15px; font-weight: 700; margin-bottom: 15px; }
+        .chart-body { height: 300px; }
         .chart-full { grid-column: 1 / -1; }
 
-        /* TABLES */
         .table-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 22px;
+            border-radius: 18px;
             overflow: hidden;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .table-header {
-            padding: 20px 25px;
+            padding: 18px 22px;
             border-bottom: 1px solid var(--border);
-            font-size: 17px;
+            font-size: 15px;
             font-weight: 700;
         }
 
         table { width: 100%; border-collapse: collapse; }
-
         th {
-            padding: 14px 18px;
+            padding: 12px 15px;
             text-align: left;
-            font-size: 10px;
+            font-size: 9px;
             text-transform: uppercase;
             letter-spacing: 2px;
             color: var(--text);
             background: rgba(255,255,255,0.02);
         }
-
-        td {
-            padding: 14px 18px;
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-            font-size: 13px;
-        }
+        td { padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 12px; }
 
         .badge {
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 50px;
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 700;
         }
-
         .badge-success { background: rgba(76,175,80,0.15); color: #4caf50; }
         .badge-warning { background: rgba(255,193,7,0.15); color: #ffc107; }
         .badge-info { background: rgba(79,172,254,0.15); color: #4facfe; }
         .badge-danger { background: rgba(255,71,87,0.15); color: #ff4757; }
-
         .text-pink { color: #f093fb; font-weight: 700; }
 
         /* CLIENTE */
-        .cliente-section { display: none; animation: fadeUp 0.5s ease; }
-        .cliente-section.active { display: block; }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
         .form-group { display: flex; flex-direction: column; }
         .form-group.full { grid-column: 1 / -1; }
-
         .form-group label {
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             font-weight: 700;
-            font-size: 11px;
+            font-size: 10px;
             color: var(--text);
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            padding: 14px 18px;
-            background: var(--glass);
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.03);
             border: 2px solid var(--border);
-            border-radius: 14px;
+            border-radius: 12px;
             color: #fff;
-            font-size: 14px;
+            font-size: 13px;
             font-family: 'Inter', sans-serif;
-            transition: all 0.3s;
         }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             outline: none;
             border-color: #f093fb;
         }
-
         .form-group select option { background: #1a1a2e; color: #fff; }
 
         .glass-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 35px;
+            border-radius: 20px;
+            padding: 28px;
         }
 
         .btn-agendar {
             width: 100%;
-            padding: 18px;
+            padding: 16px;
             background: var(--gradient-1);
             color: #fff;
             border: none;
-            border-radius: 16px;
-            font-size: 16px;
+            border-radius: 14px;
+            font-size: 15px;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 20px;
+            margin-top: 15px;
             text-transform: uppercase;
             letter-spacing: 1px;
             font-family: 'Inter', sans-serif;
         }
-
-        .btn-agendar:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(240,147,251,0.4); }
+        .btn-agendar:hover { transform: translateY(-2px); }
 
         .produtos-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
         }
 
         .produto-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 22px;
+            border-radius: 18px;
             overflow: hidden;
-            transition: all 0.3s;
         }
-
-        .produto-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(240,147,251,0.4);
-        }
-
+        .produto-card:hover { transform: translateY(-5px); border-color: rgba(240,147,251,0.4); }
         .produto-img {
-            height: 180px;
+            height: 150px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 80px;
-            position: relative;
+            font-size: 60px;
         }
-
-        .produto-info { padding: 20px; text-align: center; }
-
-        .produto-info h4 { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
-        .produto-info p { color: var(--text); font-size: 12px; margin-bottom: 10px; }
-        .produto-preco { font-size: 26px; font-weight: 900; color: #f093fb; }
+        .produto-info { padding: 15px; text-align: center; }
+        .produto-info h4 { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+        .produto-info p { color: var(--text); font-size: 11px; margin-bottom: 8px; }
+        .produto-preco { font-size: 22px; font-weight: 900; color: #f093fb; }
 
         .btn-comprar {
             width: 100%;
-            padding: 12px;
-            margin-top: 12px;
+            padding: 10px;
+            margin-top: 10px;
             background: var(--gradient-1);
             color: #fff;
             border: none;
             border-radius: 50px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12px;
             font-family: 'Inter', sans-serif;
-            transition: all 0.3s;
         }
-
-        .btn-comprar:hover { transform: translateY(-2px); }
 
         .agendamento-item {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 15px;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.3s;
-        }
-
-        .agendamento-item:hover {
-            border-color: rgba(240,147,251,0.3);
-            transform: translateY(-3px);
         }
 
         .valor-display {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 900;
             color: #f093fb;
             text-align: center;
-            padding: 18px;
+            padding: 14px;
             background: rgba(240,147,251,0.08);
-            border-radius: 14px;
+            border-radius: 12px;
             border: 2px solid rgba(240,147,251,0.2);
         }
 
         .disponibilidade {
-            padding: 14px;
-            border-radius: 14px;
+            padding: 12px;
+            border-radius: 12px;
             text-align: center;
             font-weight: 700;
-            margin: 18px 0;
+            margin: 15px 0;
             display: none;
         }
-
         .disponibilidade.mostrar { display: block; }
-        .disponibilidade.ok { background: rgba(76,175,80,0.15); color: #4caf50; border: 1px solid rgba(76,175,80,0.3); }
-        .disponibilidade.erro { background: rgba(244,67,54,0.15); color: #f44336; border: 1px solid rgba(244,67,54,0.3); }
+        .disponibilidade.ok { background: rgba(76,175,80,0.15); color: #4caf50; }
+        .disponibilidade.erro { background: rgba(244,67,54,0.15); color: #f44336; }
 
-        .perfil-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-        }
-
+        .perfil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .perfil-item {
-            padding: 22px;
-            background: var(--glass);
-            border-radius: 16px;
+            padding: 18px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 14px;
             border: 1px solid var(--border);
         }
-
         .perfil-item label {
             color: var(--text);
-            font-size: 10px;
+            font-size: 9px;
             text-transform: uppercase;
             letter-spacing: 2px;
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             display: block;
         }
+        .perfil-item .valor { font-size: 16px; font-weight: 700; }
 
-        .perfil-item .valor { font-size: 18px; font-weight: 700; }
-
-        .vazio {
-            text-align: center;
-            padding: 60px;
-            color: var(--text);
-            font-size: 18px;
-        }
+        .vazio { text-align: center; padding: 50px; color: var(--text); font-size: 16px; }
 
         .toast {
             position: fixed;
-            top: 25px; right: 25px;
-            padding: 16px 24px;
-            border-radius: 14px;
+            top: 20px; right: 20px;
+            padding: 14px 20px;
+            border-radius: 12px;
             color: #fff;
             font-weight: 700;
             z-index: 9999;
-            animation: slideIn 0.4s ease;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            font-size: 14px;
+            font-size: 13px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
         }
-
-        @keyframes slideIn {
-            from { transform: translateX(120%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
         .toast-success { background: rgba(76,175,80,0.9); }
         .toast-error { background: rgba(244,67,54,0.9); }
         .toast-info { background: rgba(79,172,254,0.9); }
 
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 10px; }
-
         @media (max-width: 768px) {
-            .sidebar { width: 80px; }
-            .sidebar .logo-text, .sidebar .user-info,
-            .sidebar .nav-item span:not(.nav-icon-box),
-            .sidebar .nav-section-title,
+            .sidebar { width: 70px; }
+            .sidebar .logo-text, .sidebar .user-name, .sidebar .user-role,
+            .sidebar .nav-item span:not(.nav-icon-box), .sidebar .nav-section-title,
             .sidebar .btn-logout span { display: none; }
-            .sidebar .nav-item { justify-content: center; padding: 15px; }
-            .main-content { margin-left: 80px; padding: 20px; }
+            .sidebar .nav-item { justify-content: center; padding: 12px; }
+            .main-content { margin-left: 70px; padding: 15px; }
             .form-grid { grid-template-columns: 1fr; }
-            .charts-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<!-- FUNDO 3D -->
 <div id="vanta-bg"></div>
 
-<!-- ============ TELA DE LOGIN ============ -->
+<!-- ============ LOGIN ============ -->
 <div id="loginScreen" class="login-screen">
     <div class="login-card">
         <div class="login-logo">🐾</div>
@@ -800,25 +645,24 @@
         <p class="subtitle">Sistema de Agendamento</p>
         
         <div class="demo-info">
-            <p>🔑 <strong>DEMO - Modo Simulação</strong></p>
+            <p>🔑 <strong>MODO DEMONSTRAÇÃO</strong></p>
             <p>Admin: <strong>admin@petshop.com</strong> / <strong>admin123</strong></p>
-            <p>Cliente: <strong>qualquer email</strong> / <strong>qualquer senha</strong></p>
+            <p>Cliente: <strong>qualquer email e senha</strong></p>
         </div>
         
         <div class="tabs">
-            <button class="tab active" onclick="showTab('login')">🔐 Login</button>
-            <button class="tab" onclick="showTab('register')">📝 Cadastro</button>
+            <button type="button" class="tab active" onclick="mudarTab('login')">🔐 Login</button>
+            <button type="button" class="tab" onclick="mudarTab('register')">📝 Cadastro</button>
         </div>
         
-        <!-- LOGIN -->
         <div id="tab-login" class="tab-content active">
-            <form onsubmit="return fazerLogin(event)">
+            <form id="formLogin" onsubmit="return loginSubmit(event)">
                 <div class="input-group">
-                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <label>📧 Email</label>
                     <input type="email" id="loginEmail" placeholder="admin@petshop.com" required>
                 </div>
                 <div class="input-group">
-                    <label><i class="fas fa-lock"></i> Senha</label>
+                    <label>🔒 Senha</label>
                     <input type="password" id="loginSenha" placeholder="Digite a senha" required>
                 </div>
                 <div id="msgLogin" class="msg"></div>
@@ -826,31 +670,30 @@
             </form>
         </div>
         
-        <!-- CADASTRO -->
         <div id="tab-register" class="tab-content">
-            <form onsubmit="return fazerCadastro(event)">
+            <form id="formCadastro" onsubmit="return cadastroSubmit(event)">
                 <div class="input-group">
-                    <label><i class="fas fa-user"></i> Nome Completo</label>
+                    <label>👤 Nome Completo</label>
                     <input type="text" id="cadNome" placeholder="Seu nome completo" required>
                 </div>
                 <div class="input-group">
-                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <label>📧 Email</label>
                     <input type="email" id="cadEmail" placeholder="seu@email.com" required>
                 </div>
                 <div class="input-group">
-                    <label><i class="fas fa-phone"></i> Telefone</label>
+                    <label>📱 Telefone</label>
                     <input type="tel" id="cadTelefone" placeholder="(11) 99999-9999">
                 </div>
                 <div class="input-group">
-                    <label><i class="fas fa-map-marker-alt"></i> Endereço</label>
+                    <label>📍 Endereço</label>
                     <input type="text" id="cadEndereco" placeholder="Rua, número">
                 </div>
                 <div class="input-group">
-                    <label><i class="fas fa-home"></i> Bairro</label>
+                    <label>🏘️ Bairro</label>
                     <input type="text" id="cadBairro" placeholder="Seu bairro">
                 </div>
                 <div class="input-group">
-                    <label><i class="fas fa-lock"></i> Senha</label>
+                    <label>🔒 Senha</label>
                     <input type="password" id="cadSenha" placeholder="Crie uma senha" required>
                 </div>
                 <div id="msgCadastro" class="msg"></div>
@@ -860,7 +703,7 @@
     </div>
 </div>
 
-<!-- ============ DASHBOARD ADMIN ============ -->
+<!-- ============ ADMIN ============ -->
 <div id="adminScreen" class="app-screen">
     <aside class="sidebar">
         <div class="sidebar-header">
@@ -870,7 +713,7 @@
             </div>
             <div class="user-mini-card">
                 <div class="user-avatar" id="adminAvatar">A</div>
-                <div class="user-info">
+                <div>
                     <div class="user-name" id="adminName">Admin</div>
                     <div class="user-role">● Online</div>
                 </div>
@@ -911,42 +754,41 @@
     </aside>
 
     <main class="main-content">
-        <!-- DASHBOARD -->
         <section id="admin-dashboard" class="section active">
             <h1 class="page-title">📊 Dashboard Financeiro</h1>
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-value" style="color:#4caf50;">R$ 9.500</div>
-                    <div class="stat-label">Faturamento do Mês</div>
+                    <div class="stat-value" style="color:#4caf50;" id="totalFaturamento">R$ 0</div>
+                    <div class="stat-label">Faturamento Total</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">48</div>
-                    <div class="stat-label">Clientes Ativos</div>
+                    <div class="stat-value" id="totalClientes">0</div>
+                    <div class="stat-label">Clientes</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">32</div>
+                    <div class="stat-value" id="totalAgendamentos">0</div>
                     <div class="stat-label">Agendamentos</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">R$ 296</div>
-                    <div class="stat-label">Ticket Médio</div>
+                    <div class="stat-value" id="totalVendas">0</div>
+                    <div class="stat-label">Vendas</div>
                 </div>
             </div>
             
             <div class="charts-grid">
                 <div class="chart-card chart-full">
-                    <div class="chart-title">📈 Gráfico de Velas - Faturamento Diário</div>
-                    <div class="chart-body" id="chart-velas" style="height:450px;"></div>
+                    <div class="chart-title">📈 Faturamento Diário</div>
+                    <div class="chart-body" id="chart-velas" style="height:400px;"></div>
                 </div>
             </div>
             
             <div class="charts-grid">
                 <div class="chart-card">
-                    <div class="chart-title">🏆 Serviços Mais Lucrativos</div>
+                    <div class="chart-title">🏆 Serviços</div>
                     <div class="chart-body" id="chart-barras"></div>
                 </div>
                 <div class="chart-card">
-                    <div class="chart-title">🎯 Status dos Agendamentos</div>
+                    <div class="chart-title">🎯 Status</div>
                     <div class="chart-body" id="chart-donut"></div>
                 </div>
             </div>
@@ -955,12 +797,11 @@
                 <div class="table-header">📅 Agendamentos Recentes</div>
                 <table>
                     <thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead>
-                    <tbody id="tabelaAgendamentos"></tbody>
+                    <tbody id="tabelaAgendamentos"><tr><td colspan="7" class="vazio">Carregando...</td></tr></tbody>
                 </table>
             </div>
         </section>
         
-        <!-- AGENDAMENTOS -->
         <section id="admin-agendamentos" class="section">
             <h1 class="page-title">📅 Agendamentos</h1>
             <div class="table-card">
@@ -972,7 +813,6 @@
             </div>
         </section>
         
-        <!-- CLIENTES -->
         <section id="admin-clientes" class="section">
             <h1 class="page-title">👥 Clientes</h1>
             <div class="table-card">
@@ -984,7 +824,6 @@
             </div>
         </section>
         
-        <!-- SERVIÇOS -->
         <section id="admin-servicos" class="section">
             <h1 class="page-title">🔧 Serviços</h1>
             <div class="table-card">
@@ -996,7 +835,6 @@
             </div>
         </section>
         
-        <!-- VENDAS -->
         <section id="admin-vendas" class="section">
             <h1 class="page-title">💰 Vendas</h1>
             <div class="table-card">
@@ -1010,7 +848,7 @@
     </main>
 </div>
 
-<!-- ============ ÁREA DO CLIENTE ============ -->
+<!-- ============ CLIENTE ============ -->
 <div id="clienteScreen" class="app-screen">
     <aside class="sidebar">
         <div class="sidebar-header">
@@ -1020,7 +858,7 @@
             </div>
             <div class="user-mini-card">
                 <div class="user-avatar" id="clienteAvatar">C</div>
-                <div class="user-info">
+                <div>
                     <div class="user-name" id="clienteName">Cliente</div>
                     <div class="user-role">✨ Premium</div>
                 </div>
@@ -1031,7 +869,7 @@
             <p class="nav-section-title">📋 Menu</p>
             <button class="nav-item active" onclick="clienteNav('agendar', this)">
                 <span class="nav-icon-box"><i class="fas fa-calendar-plus"></i></span>
-                <span>Agendar Serviço</span>
+                <span>Agendar</span>
             </button>
             <button class="nav-item" onclick="clienteNav('agendamentos', this)">
                 <span class="nav-icon-box"><i class="fas fa-list-check"></i></span>
@@ -1043,7 +881,7 @@
             </button>
             <button class="nav-item" onclick="clienteNav('perfil', this)">
                 <span class="nav-icon-box"><i class="fas fa-user"></i></span>
-                <span>Meu Perfil</span>
+                <span>Perfil</span>
             </button>
         </nav>
         
@@ -1055,7 +893,6 @@
     </aside>
 
     <main class="main-content">
-        <!-- AGENDAR -->
         <section id="cliente-agendar" class="cliente-section active">
             <h1 class="page-title">📅 Agendar Serviço</h1>
             <div class="glass-card">
@@ -1066,19 +903,17 @@
                     </div>
                     <div class="form-group">
                         <label>🐕 Tipo</label>
-                        <select id="petTipo">
-                            <option>Cachorro</option><option>Gato</option><option>Outro</option>
-                        </select>
+                        <select id="petTipo"><option>Cachorro</option><option>Gato</option><option>Outro</option></select>
                     </div>
                     <div class="form-group">
                         <label>🔧 Serviço</label>
                         <select id="servicoSelect" onchange="atualizarPreco()">
                             <option value="">Selecione...</option>
-                            <option value="1" data-preco="50">Banho Simples - R$ 50,00</option>
-                            <option value="2" data-preco="80">Banho e Tosa - R$ 80,00</option>
-                            <option value="3" data-preco="70">Tosa Completa - R$ 70,00</option>
-                            <option value="4" data-preco="60">Hidratação - R$ 60,00</option>
-                            <option value="5" data-preco="120">Consulta Vet - R$ 120,00</option>
+                            <option value="1" data-preco="50">Banho Simples - R$ 50</option>
+                            <option value="2" data-preco="80">Banho e Tosa - R$ 80</option>
+                            <option value="3" data-preco="70">Tosa Completa - R$ 70</option>
+                            <option value="4" data-preco="60">Hidratação - R$ 60</option>
+                            <option value="5" data-preco="120">Consulta Vet - R$ 120</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1112,19 +947,16 @@
             </div>
         </section>
         
-        <!-- MEUS AGENDAMENTOS -->
         <section id="cliente-agendamentos" class="cliente-section">
             <h1 class="page-title">📋 Meus Agendamentos</h1>
             <div id="listaAgendamentos"><div class="vazio">📅 Nenhum agendamento ainda</div></div>
         </section>
         
-        <!-- PRODUTOS -->
         <section id="cliente-produtos" class="cliente-section">
             <h1 class="page-title">🛍️ Produtos</h1>
             <div class="produtos-grid" id="listaProdutos"></div>
         </section>
         
-        <!-- PERFIL -->
         <section id="cliente-perfil" class="cliente-section">
             <h1 class="page-title">👤 Meu Perfil</h1>
             <div class="glass-card">
@@ -1135,7 +967,6 @@
 </div>
 
 <script>
-<script>
 // ============ FUNDO 3D ============
 if (typeof VANTA !== 'undefined') {
     VANTA.NET({
@@ -1144,48 +975,34 @@ if (typeof VANTA !== 'undefined') {
         touchControls: true,
         color: 0xf093fb,
         backgroundColor: 0x06060d,
-        points: 10,
-        maxDistance: 20,
-        spacing: 15
+        points: 8,
+        maxDistance: 18,
+        spacing: 14
     });
 }
 
-// ============ BANCO DE DADOS SIMULADO (Compartilhado entre Admin e Cliente) ============
+// ============ BANCO DE DADOS ============
 const BANCO = {
     agendamentos: [
         { id:1, cliente_nome:'Maria Silva', pet_nome:'Rex', pet_tipo:'Cachorro', servico_nome:'Banho Simples', data_agendamento:'2024-12-20', hora_agendamento:'09:00', valor_total:50, status:'confirmado', endereco_entrega:'Rua A, 123' },
-        { id:2, cliente_nome:'João Pedro', pet_nome:'Mimi', pet_tipo:'Gato', servico_nome:'Tosa Completa', data_agendamento:'2024-12-20', hora_agendamento:'14:00', valor_total:70, status:'pendente', endereco_entrega:'Av B, 456' },
-        { id:3, cliente_nome:'Ana Costa', pet_nome:'Thor', pet_tipo:'Cachorro', servico_nome:'Consulta Vet', data_agendamento:'2024-12-19', hora_agendamento:'10:00', valor_total:120, status:'concluido', endereco_entrega:'Rua C, 789' },
-        { id:4, cliente_nome:'Carlos Lima', pet_nome:'Luna', pet_tipo:'Cachorro', servico_nome:'Banho e Tosa', data_agendamento:'2024-12-21', hora_agendamento:'11:00', valor_total:80, status:'pendente', endereco_entrega:'Rua D, 321' },
-        { id:5, cliente_nome:'Julia Santos', pet_nome:'Tom', pet_tipo:'Gato', servico_nome:'Hidratação', data_agendamento:'2024-12-18', hora_agendamento:'15:00', valor_total:60, status:'cancelado', endereco_entrega:'Av E, 654' }
+        { id:2, cliente_nome:'João Pedro', pet_nome:'Mimi', pet_tipo:'Gato', servico_nome:'Tosa Completa', data_agendamento:'2024-12-20', hora_agendamento:'14:00', valor_total:70, status:'pendente', endereco_entrega:'Av B, 456' }
     ],
     clientes: [
         { id:1, nome:'Maria Silva', email:'maria@email.com', telefone:'(11) 1111-1111', bairro:'Centro', created_at:'2024-01-15' },
-        { id:2, nome:'João Pedro', email:'joao@email.com', telefone:'(11) 2222-2222', bairro:'Vila Nova', created_at:'2024-03-20' },
-        { id:3, nome:'Ana Costa', email:'ana@email.com', telefone:'(11) 3333-3333', bairro:'Jardins', created_at:'2024-06-10' },
-        { id:4, nome:'Carlos Lima', email:'carlos@email.com', telefone:'(11) 4444-4444', bairro:'Centro', created_at:'2024-08-05' }
-    ],
-    servicos: [
-        { id:1, nome:'Banho Simples', desc:'Shampoo neutro', preco:50, duracao:'45 min', status:'ativo' },
-        { id:2, nome:'Banho e Tosa', desc:'Completo', preco:80, duracao:'90 min', status:'ativo' },
-        { id:3, nome:'Tosa Completa', desc:'Máquina', preco:70, duracao:'60 min', status:'ativo' },
-        { id:4, nome:'Hidratação', desc:'Profunda', preco:60, duracao:'45 min', status:'ativo' },
-        { id:5, nome:'Consulta Vet', desc:'Veterinário', preco:120, duracao:'30 min', status:'ativo' }
+        { id:2, nome:'João Pedro', email:'joao@email.com', telefone:'(11) 2222-2222', bairro:'Vila Nova', created_at:'2024-03-20' }
     ],
     vendas: [
-        { id:1, cliente_nome:'Maria Silva', item_nome:'Banho Simples', tipo:'servico', valor_total:50, forma_pagamento:'Pix', status_pagamento:'pago', data_venda:'2024-12-20' },
-        { id:2, cliente_nome:'João Pedro', item_nome:'Ração Premium', tipo:'produto', valor_total:89.90, forma_pagamento:'Cartão', status_pagamento:'pago', data_venda:'2024-12-20' },
-        { id:3, cliente_nome:'Ana Costa', item_nome:'Consulta Vet', tipo:'servico', valor_total:120, forma_pagamento:'Dinheiro', status_pagamento:'pago', data_venda:'2024-12-19' },
-        { id:4, cliente_nome:'Carlos Lima', item_nome:'Shampoo Pet', tipo:'produto', valor_total:25, forma_pagamento:'Pix', status_pagamento:'pendente', data_venda:'2024-12-21' }
+        { id:1, cliente_nome:'Maria Silva', item_nome:'Banho Simples', tipo:'servico', valor_total:50, status_pagamento:'pago', data_venda:'2024-12-20' }
     ]
 };
 
 let usuarioAtual = null;
 
-// ============ TABS LOGIN ============
-function showTab(tab) {
+// ============ TABS ============
+function mudarTab(tab) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    
     if (tab === 'login') {
         document.querySelectorAll('.tab')[0].classList.add('active');
         document.getElementById('tab-login').classList.add('active');
@@ -1195,73 +1012,88 @@ function showTab(tab) {
     }
 }
 
-function showMsg(id, text, type) {
+function mostrarMsg(id, texto, tipo) {
     const el = document.getElementById(id);
-    el.textContent = text;
-    el.className = 'msg show ' + type;
-    setTimeout(() => el.className = 'msg', 3000);
+    el.textContent = texto;
+    el.className = 'msg show ' + tipo;
+    setTimeout(function() { el.className = 'msg'; }, 3000);
 }
 
-// ============ LOGIN SIMULADO ============
-function fazerLogin(event) {
+// ============ LOGIN ============
+function loginSubmit(event) {
     event.preventDefault();
-    const email = document.getElementById('loginEmail').value;
-    const senha = document.getElementById('loginSenha').value;
+    
+    const email = document.getElementById('loginEmail').value.trim();
+    const senha = document.getElementById('loginSenha').value.trim();
+    
+    console.log('Tentando login:', email, senha);
     
     if (!email || !senha) {
-        showMsg('msgLogin', '⚠️ Preencha todos os campos!', 'error');
+        mostrarMsg('msgLogin', '⚠️ Preencha todos os campos!', 'error');
         return false;
     }
     
     if (email === 'admin@petshop.com' && senha === 'admin123') {
-        usuarioAtual = { id: 0, nome: 'Administrador', email, tipo: 'admin' };
-        showMsg('msgLogin', '✅ Login como Admin! Redirecionando...', 'success');
-        setTimeout(abrirAdmin, 1000);
+        usuarioAtual = { nome: 'Administrador', email: email, tipo: 'admin' };
+        mostrarMsg('msgLogin', '✅ Login Admin! Entrando...', 'success');
+        setTimeout(function() { abrirAdmin(); }, 800);
     } else {
-        usuarioAtual = { id: Date.now(), nome: email.split('@')[0], email, tipo: 'cliente', telefone: '', endereco: '', bairro: '' };
-        showMsg('msgLogin', '✅ Login como Cliente! Redirecionando...', 'success');
-        setTimeout(abrirCliente, 1000);
+        usuarioAtual = { nome: email.split('@')[0], email: email, tipo: 'cliente', telefone: '', endereco: '', bairro: '' };
+        mostrarMsg('msgLogin', '✅ Login Cliente! Entrando...', 'success');
+        setTimeout(function() { abrirCliente(); }, 800);
     }
+    
     return false;
 }
 
-function fazerCadastro(event) {
+function cadastroSubmit(event) {
     event.preventDefault();
-    const nome = document.getElementById('cadNome').value;
-    const email = document.getElementById('cadEmail').value;
-    const tel = document.getElementById('cadTelefone').value;
-    const end = document.getElementById('cadEndereco').value;
-    const bairro = document.getElementById('cadBairro').value;
-    const senha = document.getElementById('cadSenha').value;
+    
+    const nome = document.getElementById('cadNome').value.trim();
+    const email = document.getElementById('cadEmail').value.trim();
+    const tel = document.getElementById('cadTelefone').value.trim();
+    const end = document.getElementById('cadEndereco').value.trim();
+    const bairro = document.getElementById('cadBairro').value.trim();
+    const senha = document.getElementById('cadSenha').value.trim();
+    
+    console.log('Tentando cadastro:', nome, email);
     
     if (!nome || !email || !senha) {
-        showMsg('msgCadastro', '⚠️ Preencha os campos obrigatórios!', 'error');
+        mostrarMsg('msgCadastro', '⚠️ Preencha nome, email e senha!', 'error');
         return false;
     }
     
-    // Adicionar cliente no banco simulado
+    // Adicionar cliente
     BANCO.clientes.push({
         id: BANCO.clientes.length + 1,
-        nome, email, telefone: tel, bairro, created_at: new Date().toISOString().split('T')[0]
+        nome: nome,
+        email: email,
+        telefone: tel,
+        bairro: bairro,
+        created_at: new Date().toISOString().split('T')[0]
     });
     
-    usuarioAtual = { id: Date.now(), nome, email, tipo: 'cliente', telefone: tel, endereco: end, bairro };
-    showMsg('msgCadastro', '✅ Cadastro realizado! Entrando...', 'success');
-    setTimeout(abrirCliente, 1000);
+    usuarioAtual = { nome: nome, email: email, tipo: 'cliente', telefone: tel, endereco: end, bairro: bairro };
+    mostrarMsg('msgCadastro', '✅ Cadastro realizado! Entrando...', 'success');
+    
+    setTimeout(function() { abrirCliente(); }, 800);
     return false;
 }
 
 // ============ ABRIR TELAS ============
 function abrirAdmin() {
+    console.log('Abrindo admin...');
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminScreen').style.display = 'block';
     document.getElementById('clienteScreen').style.display = 'none';
-    document.getElementById('adminAvatar').textContent = usuarioAtual.nome.charAt(0).toUpperCase();
-    document.getElementById('adminName').textContent = usuarioAtual.nome;
+    document.getElementById('adminAvatar').textContent = 'A';
+    document.getElementById('adminName').textContent = 'Admin';
+    atualizarStats();
     carregarDashboard();
 }
 
 function abrirCliente() {
+    console.log('Abrindo cliente...');
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminScreen').style.display = 'none';
     document.getElementById('clienteScreen').style.display = 'block';
@@ -1275,115 +1107,114 @@ function voltarLogin() {
     document.getElementById('loginScreen').style.display = 'flex';
     document.getElementById('adminScreen').style.display = 'none';
     document.getElementById('clienteScreen').style.display = 'none';
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginSenha').value = '';
+}
+
+function atualizarStats() {
+    const totalFat = BANCO.agendamentos.reduce(function(s, a) { return s + a.valor_total; }, 0) + BANCO.vendas.reduce(function(s, v) { return s + v.valor_total; }, 0);
+    document.getElementById('totalFaturamento').textContent = 'R$ ' + totalFat.toFixed(2);
+    document.getElementById('totalClientes').textContent = BANCO.clientes.length;
+    document.getElementById('totalAgendamentos').textContent = BANCO.agendamentos.length;
+    document.getElementById('totalVendas').textContent = BANCO.vendas.length;
 }
 
 // ============ ADMIN NAV ============
 function adminNav(pagina, btn) {
-    document.querySelectorAll('#adminScreen .section').forEach(s => s.classList.remove('active'));
-    const sec = document.getElementById('admin-' + pagina);
-    if (sec) sec.classList.add('active');
+    document.querySelectorAll('#adminScreen .section').forEach(function(s) { s.classList.remove('active'); });
+    document.getElementById('admin-' + pagina).classList.add('active');
     
-    document.querySelectorAll('#adminScreen .nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#adminScreen .nav-item').forEach(function(b) { b.classList.remove('active'); });
     if (btn) btn.classList.add('active');
     
-    if (pagina === 'dashboard') carregarDashboard();
+    if (pagina === 'dashboard') { atualizarStats(); carregarDashboard(); }
     if (pagina === 'agendamentos') preencherTabela('tabelaTodosAgendamentos', BANCO.agendamentos, ['id','cliente_nome','pet_nome','servico_nome','data_agendamento','hora_agendamento','valor_total','status']);
     if (pagina === 'clientes') preencherTabela('tabelaClientes', BANCO.clientes, ['id','nome','email','telefone','bairro']);
-    if (pagina === 'servicos') preencherTabela('tabelaServicos', BANCO.servicos, ['id','nome','desc','preco','duracao']);
+    if (pagina === 'servicos') preencherTabela('tabelaServicos', [
+        { id:1, nome:'Banho Simples', desc:'Shampoo neutro', preco:50, duracao:'45 min' },
+        { id:2, nome:'Banho e Tosa', desc:'Completo', preco:80, duracao:'90 min' },
+        { id:3, nome:'Tosa Completa', desc:'Máquina', preco:70, duracao:'60 min' },
+        { id:4, nome:'Hidratação', desc:'Profunda', preco:60, duracao:'45 min' },
+        { id:5, nome:'Consulta Vet', desc:'Veterinário', preco:120, duracao:'30 min' }
+    ], ['id','nome','desc','preco','duracao']);
     if (pagina === 'vendas') preencherTabela('tabelaVendas', BANCO.vendas, ['id','cliente_nome','item_nome','tipo','valor_total','status_pagamento','data_venda']);
 }
 
 function preencherTabela(idTabela, array, campos) {
-    let html = '';
-    array.forEach(item => {
-        html += '<tr>';
-        campos.forEach(campo => {
-            let valor = item[campo] || '-';
-            
-            // Formatar valor monetário
-            if (campo === 'valor_total' || campo === 'preco') {
-                valor = '<span class="text-pink">R$ ' + parseFloat(valor).toFixed(2) + '</span>';
-            }
-            
-            // Formatar status
-            if (campo === 'status' || campo === 'status_pagamento') {
-                let classeBadge = 'info';
-                if (valor === 'confirmado' || valor === 'pago' || valor === 'ativo') classeBadge = 'success';
-                else if (valor === 'pendente') classeBadge = 'warning';
-                else if (valor === 'cancelado' || valor === 'inativo') classeBadge = 'danger';
-                else if (valor === 'concluido') classeBadge = 'info';
-                valor = '<span class="badge badge-' + classeBadge + '">' + valor + '</span>';
-            }
-            
-            // Formatar data
-            if (campo === 'data_agendamento' || campo === 'created_at' || campo === 'data_venda') {
-                if (valor && valor.includes('-')) {
-                    valor = valor.split('-').reverse().join('/');
+    var html = '';
+    if (array.length === 0) {
+        html = '<tr><td colspan="' + campos.length + '" class="vazio">Nenhum registro</td></tr>';
+    } else {
+        array.forEach(function(item) {
+            html += '<tr>';
+            campos.forEach(function(campo) {
+                var valor = item[campo] || '-';
+                if (campo === 'valor_total' || campo === 'preco') {
+                    valor = '<span class="text-pink">R$ ' + parseFloat(valor).toFixed(2) + '</span>';
                 }
-            }
-            
-            html += '<td>' + valor + '</td>';
+                if (campo === 'status' || campo === 'status_pagamento') {
+                    var cls = 'info';
+                    if (valor === 'confirmado' || valor === 'pago') cls = 'success';
+                    else if (valor === 'pendente') cls = 'warning';
+                    else if (valor === 'cancelado') cls = 'danger';
+                    valor = '<span class="badge badge-' + cls + '">' + valor + '</span>';
+                }
+                html += '<td>' + valor + '</td>';
+            });
+            html += '</tr>';
         });
-        html += '</tr>';
-    });
-    
-    const tabela = document.getElementById(idTabela);
-    if (tabela) tabela.innerHTML = html || '<tr><td colspan="' + campos.length + '" style="text-align:center;padding:40px;">Nenhum registro encontrado</td></tr>';
+    }
+    document.getElementById(idTabela).innerHTML = html;
 }
 
 // ============ DASHBOARD ============
 function carregarDashboard() {
-    // Preencher tabela de agendamentos recentes
-    preencherTabela('tabelaAgendamentos', BANCO.agendamentos.slice(0, 5), ['id','cliente_nome','pet_nome','servico_nome','data_agendamento','valor_total','status']);
+    preencherTabela('tabelaAgendamentos', BANCO.agendamentos.slice(-5).reverse(), ['id','cliente_nome','pet_nome','servico_nome','data_agendamento','valor_total','status']);
     
-    // Gráfico de Velas
-    setTimeout(() => {
-        const velasEl = document.getElementById('chart-velas');
+    setTimeout(function() {
+        var velasEl = document.getElementById('chart-velas');
         if (velasEl && typeof LightweightCharts !== 'undefined') {
             velasEl.innerHTML = '';
-            const chart = LightweightCharts.createChart(velasEl, {
+            var chart = LightweightCharts.createChart(velasEl, {
                 layout: { background: { type: 'solid', color: 'transparent' }, textColor: 'rgba(255,255,255,0.4)' },
-                grid: { vertLines: { color: 'rgba(255,255,255,0.04)' }, horzLines: { color: 'rgba(255,255,255,0.04)' } },
-                crosshair: { mode: 0 },
+                grid: { vertLines: { color: 'rgba(255,255,255,0.04)' }, horzLines: { color: 'rgba(255,255,255,0.04)' } }
             });
-            const cs = chart.addCandlestickSeries({ upColor: '#4caf50', downColor: '#f44336', borderDownColor: '#f44336', borderUpColor: '#4caf50', wickDownColor: '#f44336', wickUpColor: '#4caf50' });
-            const data = [];
-            const hoje = new Date();
-            for (let i = 30; i >= 0; i--) {
-                const d = new Date(hoje); d.setDate(d.getDate() - i);
-                const o = 80 + Math.random() * 40, c = 80 + Math.random() * 40;
-                data.push({ time: Math.floor(d.getTime() / 1000), open: o, high: Math.max(o, c) + Math.random() * 15, low: Math.min(o, c) - Math.random() * 15, close: c });
+            var cs = chart.addCandlestickSeries({ upColor: '#4caf50', downColor: '#f44336', borderDownColor: '#f44336', borderUpColor: '#4caf50', wickDownColor: '#f44336', wickUpColor: '#4caf50' });
+            var data = [];
+            var hoje = new Date();
+            for (var i = 30; i >= 0; i--) {
+                var d = new Date(hoje); d.setDate(d.getDate() - i);
+                var o = 80 + Math.random() * 40, c = 80 + Math.random() * 40;
+                data.push({ time: Math.floor(d.getTime() / 1000), open: o, high: Math.max(o,c) + Math.random() * 15, low: Math.min(o,c) - Math.random() * 15, close: c });
             }
             cs.setData(data);
             chart.timeScale().fitContent();
         }
     }, 500);
     
-    // Gráfico de Barras
-    setTimeout(() => {
-        const barEl = document.getElementById('chart-barras');
+    setTimeout(function() {
+        var barEl = document.getElementById('chart-barras');
         if (barEl && typeof ApexCharts !== 'undefined') {
             barEl.innerHTML = '';
             new ApexCharts(barEl, {
-                chart: { type: 'bar', height: 350, background: 'transparent', foreColor: 'rgba(255,255,255,0.5)', toolbar: { show: false } },
+                chart: { type: 'bar', height: 300, background: 'transparent', toolbar: { show: false } },
                 series: [{ data: [4500, 3200, 2800, 2100, 1500] }],
                 xaxis: { categories: ['Banho','Tosa','Consulta','Hidratação','Outros'] },
                 colors: ['#f093fb','#f5576c','#4facfe','#4caf50','#ffd700'],
-                plotOptions: { bar: { borderRadius: 10, distributed: true } },
-                dataLabels: { enabled: true, formatter: v => 'R$ ' + v },
+                plotOptions: { bar: { borderRadius: 8, distributed: true } },
+                dataLabels: { enabled: true, formatter: function(v) { return 'R$ ' + v; } },
                 tooltip: { theme: 'dark' },
                 legend: { show: false }
             }).render();
         }
     }, 500);
     
-    // Gráfico Donut
-    setTimeout(() => {
-        const donutEl = document.getElementById('chart-donut');
+    setTimeout(function() {
+        var donutEl = document.getElementById('chart-donut');
         if (donutEl && typeof ApexCharts !== 'undefined') {
             donutEl.innerHTML = '';
             new ApexCharts(donutEl, {
-                chart: { type: 'donut', height: 350, background: 'transparent' },
+                chart: { type: 'donut', height: 300, background: 'transparent' },
                 series: [45, 20, 30, 5],
                 labels: ['Confirmados','Pendentes','Concluídos','Cancelados'],
                 colors: ['#4caf50','#ffc107','#4facfe','#f44336'],
@@ -1397,11 +1228,10 @@ function carregarDashboard() {
 
 // ============ CLIENTE ============
 function clienteNav(pagina, btn) {
-    document.querySelectorAll('#clienteScreen .cliente-section').forEach(s => s.classList.remove('active'));
-    const sec = document.getElementById('cliente-' + pagina);
-    if (sec) sec.classList.add('active');
+    document.querySelectorAll('#clienteScreen .cliente-section').forEach(function(s) { s.classList.remove('active'); });
+    document.getElementById('cliente-' + pagina).classList.add('active');
     
-    document.querySelectorAll('#clienteScreen .nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#clienteScreen .nav-item').forEach(function(b) { b.classList.remove('active'); });
     if (btn) btn.classList.add('active');
     
     if (pagina === 'agendamentos') carregarMeusAgendamentos();
@@ -1410,100 +1240,61 @@ function clienteNav(pagina, btn) {
 }
 
 function atualizarPreco() {
-    const sel = document.getElementById('servicoSelect');
-    const opt = sel.options[sel.selectedIndex];
-    const preco = opt.dataset.preco;
-    document.getElementById('valorServico').textContent = preco ? 'R$ ' + parseFloat(preco).toFixed(2) : 'R$ 0,00';
+    var sel = document.getElementById('servicoSelect');
+    var opt = sel.options[sel.selectedIndex];
+    document.getElementById('valorServico').textContent = opt.dataset.preco ? 'R$ ' + parseFloat(opt.dataset.preco).toFixed(2) : 'R$ 0,00';
 }
 
 function verificarHorario() {
-    const data = document.getElementById('dataAgendamento').value;
-    const hora = document.getElementById('horaAgendamento').value;
-    const msg = document.getElementById('msgDisponibilidade');
-    
-    if (!data || !hora) {
-        msg.className = 'disponibilidade';
-        return;
-    }
-    
-    // Verificar se horário está ocupado
-    const ocupado = BANCO.agendamentos.some(a => 
-        a.data_agendamento === data && 
-        a.hora_agendamento === hora && 
-        a.status !== 'cancelado'
-    );
-    
-    if (ocupado) {
-        msg.className = 'disponibilidade mostrar erro';
-        msg.textContent = '❌ Horário já agendado! Escolha outro horário.';
-    } else {
-        msg.className = 'disponibilidade mostrar ok';
-        msg.textContent = '✅ Horário disponível!';
-    }
+    var data = document.getElementById('dataAgendamento').value;
+    var hora = document.getElementById('horaAgendamento').value;
+    var msg = document.getElementById('msgDisponibilidade');
+    if (!data || !hora) { msg.className = 'disponibilidade'; return; }
+    msg.className = 'disponibilidade mostrar ok';
+    msg.textContent = '✅ Horário disponível! (Demo)';
 }
 
 function realizarAgendamento() {
-    const sel = document.getElementById('servicoSelect');
-    const opt = sel.options[sel.selectedIndex];
-    const servicoNome = opt.text.split(' - ')[0];
-    const preco = parseFloat(opt.dataset.preco);
-    const petNome = document.getElementById('petNome').value;
-    const petTipo = document.getElementById('petTipo').value;
-    const data = document.getElementById('dataAgendamento').value;
-    const hora = document.getElementById('horaAgendamento').value;
-    const endereco = document.getElementById('enderecoAgendamento').value;
-    const obs = document.getElementById('observacoes').value;
+    var sel = document.getElementById('servicoSelect');
+    var opt = sel.options[sel.selectedIndex];
+    var nome = document.getElementById('petNome').value;
+    var tipo = document.getElementById('petTipo').value;
+    var data = document.getElementById('dataAgendamento').value;
+    var hora = document.getElementById('horaAgendamento').value;
+    var end = document.getElementById('enderecoAgendamento').value;
     
-    if (!preco || !petNome || !data || !hora || !endereco) {
-        mostrarToast('⚠️ Preencha todos os campos obrigatórios!', 'error');
+    if (!opt.dataset.preco || !nome || !data || !hora || !end) {
+        mostrarToast('⚠️ Preencha todos os campos!', 'error');
         return;
     }
     
-    // Verificar disponibilidade
-    const ocupado = BANCO.agendamentos.some(a => 
-        a.data_agendamento === data && 
-        a.hora_agendamento === hora && 
-        a.status !== 'cancelado'
-    );
-    
-    if (ocupado) {
-        mostrarToast('❌ Horário já ocupado! Escolha outro.', 'error');
-        return;
-    }
-    
-    // Criar novo agendamento
-    const novoAgendamento = {
+    var novo = {
         id: BANCO.agendamentos.length + 1,
         cliente_nome: usuarioAtual.nome,
-        pet_nome: petNome,
-        pet_tipo: petTipo,
-        servico_nome: servicoNome,
+        pet_nome: nome,
+        pet_tipo: tipo,
+        servico_nome: opt.text.split(' - ')[0],
         data_agendamento: data,
         hora_agendamento: hora,
-        valor_total: preco,
+        valor_total: parseFloat(opt.dataset.preco),
         status: 'pendente',
-        endereco_entrega: endereco
+        endereco_entrega: end
     };
     
-    // Adicionar no BANCO (compartilhado com admin)
-    BANCO.agendamentos.push(novoAgendamento);
-    
-    // Adicionar venda
+    BANCO.agendamentos.push(novo);
     BANCO.vendas.push({
         id: BANCO.vendas.length + 1,
         cliente_nome: usuarioAtual.nome,
-        item_nome: servicoNome,
+        item_nome: novo.servico_nome,
         tipo: 'servico',
-        valor_total: preco,
-        forma_pagamento: 'Pendente',
+        valor_total: novo.valor_total,
         status_pagamento: 'pendente',
-        data_venda: new Date().toISOString().split('T')[0]
+        data_venda: data
     });
     
-    // Atualizar total de faturamento
-    mostrarToast('✅ Agendamento realizado com sucesso!', 'success');
+    mostrarToast('✅ Agendamento realizado!', 'success');
     
-    // Limpar formulário
+    // Limpar
     document.getElementById('petNome').value = '';
     document.getElementById('dataAgendamento').value = '';
     document.getElementById('horaAgendamento').value = '';
@@ -1513,101 +1304,99 @@ function realizarAgendamento() {
     document.getElementById('msgDisponibilidade').className = 'disponibilidade';
     sel.value = '';
     
-    // Atualizar lista de agendamentos
     carregarMeusAgendamentos();
 }
 
 function carregarMeusAgendamentos() {
-    const container = document.getElementById('listaAgendamentos');
+    var meus = BANCO.agendamentos.filter(function(a) { return a.cliente_nome === usuarioAtual.nome; }).reverse();
+    var container = document.getElementById('listaAgendamentos');
     
-    // Filtrar agendamentos do cliente atual
-    const meusAgendamentos = BANCO.agendamentos.filter(a => 
-        a.cliente_nome === usuarioAtual.nome
-    );
-    
-    if (meusAgendamentos.length === 0) {
-        container.innerHTML = '<div class="vazio">📅 Nenhum agendamento ainda<br><small>Faça seu primeiro agendamento!</small></div>';
+    if (meus.length === 0) {
+        container.innerHTML = '<div class="vazio">📅 Nenhum agendamento ainda</div>';
         return;
     }
     
-    container.innerHTML = meusAgendamentos.reverse().map(a => `
-        <div class="agendamento-item">
-            <div>
-                <h4 style="margin-bottom:5px;">🐾 ${a.pet_nome} (${a.pet_tipo})</h4>
-                <p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📋 ${a.servico_nome}</p>
-                <p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📅 ${a.data_agendamento.split('-').reverse().join('/')} às ${a.hora_agendamento}</p>
-                <p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📍 ${a.endereco_entrega}</p>
-                <p style="color:#f093fb;font-weight:700;font-size:18px;">💰 R$ ${a.valor_total.toFixed(2)}</p>
-            </div>
-            <span class="badge badge-${a.status === 'confirmado' ? 'success' : a.status === 'pendente' ? 'warning' : a.status === 'cancelado' ? 'danger' : 'info'}">${a.status}</span>
-        </div>
-    `).join('');
+    var html = '';
+    meus.forEach(function(a) {
+        var statusCls = 'info';
+        if (a.status === 'confirmado') statusCls = 'success';
+        else if (a.status === 'pendente') statusCls = 'warning';
+        else if (a.status === 'cancelado') statusCls = 'danger';
+        
+        html += '<div class="agendamento-item">';
+        html += '<div>';
+        html += '<h4 style="margin-bottom:5px;">🐾 ' + a.pet_nome + ' (' + a.pet_tipo + ')</h4>';
+        html += '<p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📋 ' + a.servico_nome + '</p>';
+        html += '<p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📅 ' + a.data_agendamento.split('-').reverse().join('/') + ' às ' + a.hora_agendamento + '</p>';
+        html += '<p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📍 ' + a.endereco_entrega + '</p>';
+        html += '<p style="color:#f093fb;font-weight:700;font-size:18px;">💰 R$ ' + a.valor_total.toFixed(2) + '</p>';
+        html += '</div>';
+        html += '<span class="badge badge-' + statusCls + '">' + a.status + '</span>';
+        html += '</div>';
+    });
+    container.innerHTML = html;
 }
 
 function carregarProdutos() {
-    const produtos = [
-        { nome:'Ração Premium', desc:'Ração super premium 15kg', preco:89.90, emoji:'🦴', cor:'#ff9a9e', badge:'MAIS VENDIDO' },
-        { nome:'Brinquedo Kong', desc:'Resistente para cães', preco:45.00, emoji:'🎾', cor:'#a1c4fd', badge:'RESISTENTE' },
-        { nome:'Shampoo Pet', desc:'Shampoo neutro 500ml', preco:25.00, emoji:'🧴', cor:'#84fab0', badge:'NOVO' },
-        { nome:'Coleira Premium', desc:'Ajustável com identificação', preco:35.00, emoji:'🔗', cor:'#fccb90', badge:'PREMIUM' },
-        { nome:'Cama Conforto', desc:'Almofadada tamanho médio', preco:120.00, emoji:'🛏️', cor:'#f6d365', badge:'CONFORTO' },
-        { nome:'Petiscos Natural', desc:'Naturais 200g', preco:15.00, emoji:'🍖', cor:'#e0c3fc', badge:'NATURAL' }
+    var produtos = [
+        { nome:'Ração Premium', desc:'15kg', preco:89.90, emoji:'🦴', cor:'#ff9a9e' },
+        { nome:'Brinquedo Kong', desc:'Resistente', preco:45.00, emoji:'🎾', cor:'#a1c4fd' },
+        { nome:'Shampoo Pet', desc:'500ml', preco:25.00, emoji:'🧴', cor:'#84fab0' },
+        { nome:'Coleira Premium', desc:'Ajustável', preco:35.00, emoji:'🔗', cor:'#fccb90' },
+        { nome:'Cama Conforto', desc:'Média', preco:120.00, emoji:'🛏️', cor:'#f6d365' },
+        { nome:'Petiscos', desc:'200g', preco:15.00, emoji:'🍖', cor:'#e0c3fc' }
     ];
     
-    document.getElementById('listaProdutos').innerHTML = produtos.map(p => `
-        <div class="produto-card">
-            <div class="produto-img" style="background:linear-gradient(135deg,${p.cor},transparent);">${p.emoji}</div>
-            <div class="produto-info">
-                <h4>${p.nome}</h4>
-                <p>${p.desc}</p>
-                <div class="produto-preco">R$ ${p.preco.toFixed(2)}</div>
-                <button class="btn-comprar" onclick="comprarProduto('${p.nome}', ${p.preco})">🛒 Comprar</button>
-            </div>
-        </div>
-    `).join('');
+    var html = '';
+    produtos.forEach(function(p) {
+        html += '<div class="produto-card">';
+        html += '<div class="produto-img" style="background:linear-gradient(135deg,' + p.cor + ',transparent);">' + p.emoji + '</div>';
+        html += '<div class="produto-info">';
+        html += '<h4>' + p.nome + '</h4>';
+        html += '<p>' + p.desc + '</p>';
+        html += '<div class="produto-preco">R$ ' + p.preco.toFixed(2) + '</div>';
+        html += '<button class="btn-comprar" onclick="comprarProduto(\'' + p.nome + '\', ' + p.preco + ')">🛒 Comprar</button>';
+        html += '</div></div>';
+    });
+    document.getElementById('listaProdutos').innerHTML = html;
 }
 
 function comprarProduto(nome, preco) {
-    // Adicionar venda no banco
     BANCO.vendas.push({
         id: BANCO.vendas.length + 1,
         cliente_nome: usuarioAtual.nome,
         item_nome: nome,
         tipo: 'produto',
         valor_total: preco,
-        forma_pagamento: 'Pendente',
         status_pagamento: 'pendente',
         data_venda: new Date().toISOString().split('T')[0]
     });
-    
-    mostrarToast('🛒 ' + nome + ' adicionado! - R$ ' + preco.toFixed(2), 'success');
+    mostrarToast('🛒 ' + nome + ' - R$ ' + preco.toFixed(2), 'success');
 }
 
 function carregarPerfil() {
-    document.getElementById('perfilInfo').innerHTML = `
-        <div class="perfil-item"><label>Nome</label><div class="valor">${usuarioAtual.nome || '-'}</div></div>
-        <div class="perfil-item"><label>Email</label><div class="valor">${usuarioAtual.email || '-'}</div></div>
-        <div class="perfil-item"><label>Telefone</label><div class="valor">${usuarioAtual.telefone || '-'}</div></div>
-        <div class="perfil-item"><label>Endereço</label><div class="valor">${usuarioAtual.endereco || '-'}</div></div>
-        <div class="perfil-item"><label>Bairro</label><div class="valor">${usuarioAtual.bairro || '-'}</div></div>
-        <div class="perfil-item"><label>Total de Agendamentos</label><div class="valor" style="color:#4caf50;">${BANCO.agendamentos.filter(a => a.cliente_nome === usuarioAtual.nome).length} agendamentos</div></div>
-    `;
+    var total = BANCO.agendamentos.filter(function(a) { return a.cliente_nome === usuarioAtual.nome; }).length;
+    document.getElementById('perfilInfo').innerHTML =
+        '<div class="perfil-item"><label>Nome</label><div class="valor">' + usuarioAtual.nome + '</div></div>' +
+        '<div class="perfil-item"><label>Email</label><div class="valor">' + usuarioAtual.email + '</div></div>' +
+        '<div class="perfil-item"><label>Telefone</label><div class="valor">' + (usuarioAtual.telefone || '-') + '</div></div>' +
+        '<div class="perfil-item"><label>Endereço</label><div class="valor">' + (usuarioAtual.endereco || '-') + '</div></div>' +
+        '<div class="perfil-item"><label>Bairro</label><div class="valor">' + (usuarioAtual.bairro || '-') + '</div></div>' +
+        '<div class="perfil-item"><label>Agendamentos</label><div class="valor" style="color:#4caf50;">' + total + '</div></div>';
 }
 
 function mostrarToast(msg, tipo) {
-    const toast = document.createElement('div');
+    var toast = document.createElement('div');
     toast.className = 'toast toast-' + tipo;
     toast.textContent = msg;
     document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
+    setTimeout(function() { toast.remove(); }, 3000);
 }
 
 // ============ INICIAR ============
-console.log('🐾 Pet Shop Pro carregado!');
+console.log('✅ Pet Shop Pro carregado!');
 console.log('👑 Admin: admin@petshop.com / admin123');
 console.log('👤 Cliente: qualquer email / senha');
-console.log('💾 Banco de dados simulado compartilhado!');
-</script>
 </script>
 
 </body>
