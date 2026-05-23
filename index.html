@@ -1135,6 +1135,7 @@
 </div>
 
 <script>
+<script>
 // ============ FUNDO 3D ============
 if (typeof VANTA !== 'undefined') {
     VANTA.NET({
@@ -1149,36 +1150,33 @@ if (typeof VANTA !== 'undefined') {
     });
 }
 
-// ============ DADOS SIMULADOS ============
-const dadosFalsos = {
+// ============ BANCO DE DADOS SIMULADO (Compartilhado entre Admin e Cliente) ============
+const BANCO = {
     agendamentos: [
-        { id:1, cliente:'Maria Silva', pet:'Rex', servico:'Banho Simples', data:'2024-12-20', hora:'09:00', valor:50, status:'confirmado' },
-        { id:2, cliente:'João Pedro', pet:'Mimi', servico:'Tosa Completa', data:'2024-12-20', hora:'14:00', valor:70, status:'pendente' },
-        { id:3, cliente:'Ana Costa', pet:'Thor', servico:'Consulta Vet', data:'2024-12-19', hora:'10:00', valor:120, status:'concluido' },
-        { id:4, cliente:'Carlos Lima', pet:'Luna', servico:'Banho e Tosa', data:'2024-12-21', hora:'11:00', valor:80, status:'pendente' },
-        { id:5, cliente:'Julia Santos', pet:'Tom', servico:'Hidratação', data:'2024-12-18', hora:'15:00', valor:60, status:'cancelado' }
+        { id:1, cliente_nome:'Maria Silva', pet_nome:'Rex', pet_tipo:'Cachorro', servico_nome:'Banho Simples', data_agendamento:'2024-12-20', hora_agendamento:'09:00', valor_total:50, status:'confirmado', endereco_entrega:'Rua A, 123' },
+        { id:2, cliente_nome:'João Pedro', pet_nome:'Mimi', pet_tipo:'Gato', servico_nome:'Tosa Completa', data_agendamento:'2024-12-20', hora_agendamento:'14:00', valor_total:70, status:'pendente', endereco_entrega:'Av B, 456' },
+        { id:3, cliente_nome:'Ana Costa', pet_nome:'Thor', pet_tipo:'Cachorro', servico_nome:'Consulta Vet', data_agendamento:'2024-12-19', hora_agendamento:'10:00', valor_total:120, status:'concluido', endereco_entrega:'Rua C, 789' },
+        { id:4, cliente_nome:'Carlos Lima', pet_nome:'Luna', pet_tipo:'Cachorro', servico_nome:'Banho e Tosa', data_agendamento:'2024-12-21', hora_agendamento:'11:00', valor_total:80, status:'pendente', endereco_entrega:'Rua D, 321' },
+        { id:5, cliente_nome:'Julia Santos', pet_nome:'Tom', pet_tipo:'Gato', servico_nome:'Hidratação', data_agendamento:'2024-12-18', hora_agendamento:'15:00', valor_total:60, status:'cancelado', endereco_entrega:'Av E, 654' }
     ],
     clientes: [
-        { id:1, nome:'Maria Silva', email:'maria@email.com', telefone:'(11) 1111-1111', bairro:'Centro' },
-        { id:2, nome:'João Pedro', email:'joao@email.com', telefone:'(11) 2222-2222', bairro:'Vila Nova' },
-        { id:3, nome:'Ana Costa', email:'ana@email.com', telefone:'(11) 3333-3333', bairro:'Jardins' },
-        { id:4, nome:'Carlos Lima', email:'carlos@email.com', telefone:'(11) 4444-4444', bairro:'Centro' }
+        { id:1, nome:'Maria Silva', email:'maria@email.com', telefone:'(11) 1111-1111', bairro:'Centro', created_at:'2024-01-15' },
+        { id:2, nome:'João Pedro', email:'joao@email.com', telefone:'(11) 2222-2222', bairro:'Vila Nova', created_at:'2024-03-20' },
+        { id:3, nome:'Ana Costa', email:'ana@email.com', telefone:'(11) 3333-3333', bairro:'Jardins', created_at:'2024-06-10' },
+        { id:4, nome:'Carlos Lima', email:'carlos@email.com', telefone:'(11) 4444-4444', bairro:'Centro', created_at:'2024-08-05' }
     ],
     servicos: [
-        { id:1, nome:'Banho Simples', desc:'Shampoo neutro', preco:50, duracao:'45 min' },
-        { id:2, nome:'Banho e Tosa', desc:'Completo', preco:80, duracao:'90 min' },
-        { id:3, nome:'Tosa Completa', desc:'Máquina', preco:70, duracao:'60 min' },
-        { id:4, nome:'Hidratação', desc:'Profunda', preco:60, duracao:'45 min' },
-        { id:5, nome:'Consulta Vet', desc:'Veterinário', preco:120, duracao:'30 min' }
+        { id:1, nome:'Banho Simples', desc:'Shampoo neutro', preco:50, duracao:'45 min', status:'ativo' },
+        { id:2, nome:'Banho e Tosa', desc:'Completo', preco:80, duracao:'90 min', status:'ativo' },
+        { id:3, nome:'Tosa Completa', desc:'Máquina', preco:70, duracao:'60 min', status:'ativo' },
+        { id:4, nome:'Hidratação', desc:'Profunda', preco:60, duracao:'45 min', status:'ativo' },
+        { id:5, nome:'Consulta Vet', desc:'Veterinário', preco:120, duracao:'30 min', status:'ativo' }
     ],
     vendas: [
-        { id:1, cliente:'Maria Silva', item:'Banho Simples', tipo:'servico', valor:50, status:'pago', data:'20/12/2024' },
-        { id:2, cliente:'João Pedro', item:'Ração Premium', tipo:'produto', valor:89.90, status:'pago', data:'20/12/2024' },
-        { id:3, cliente:'Ana Costa', item:'Consulta Vet', tipo:'servico', valor:120, status:'pago', data:'19/12/2024' },
-        { id:4, cliente:'Carlos Lima', item:'Shampoo Pet', tipo:'produto', valor:25, status:'pendente', data:'21/12/2024' }
-    ],
-    meusAgendamentos: [
-        { pet_nome:'Rex', pet_tipo:'Cachorro', servico_nome:'Banho Simples', data_agendamento:'2024-12-22', hora_agendamento:'09:00', valor_total:50, status:'confirmado', endereco_entrega:'Rua das Flores, 123' }
+        { id:1, cliente_nome:'Maria Silva', item_nome:'Banho Simples', tipo:'servico', valor_total:50, forma_pagamento:'Pix', status_pagamento:'pago', data_venda:'2024-12-20' },
+        { id:2, cliente_nome:'João Pedro', item_nome:'Ração Premium', tipo:'produto', valor_total:89.90, forma_pagamento:'Cartão', status_pagamento:'pago', data_venda:'2024-12-20' },
+        { id:3, cliente_nome:'Ana Costa', item_nome:'Consulta Vet', tipo:'servico', valor_total:120, forma_pagamento:'Dinheiro', status_pagamento:'pago', data_venda:'2024-12-19' },
+        { id:4, cliente_nome:'Carlos Lima', item_nome:'Shampoo Pet', tipo:'produto', valor_total:25, forma_pagamento:'Pix', status_pagamento:'pendente', data_venda:'2024-12-21' }
     ]
 };
 
@@ -1216,11 +1214,11 @@ function fazerLogin(event) {
     }
     
     if (email === 'admin@petshop.com' && senha === 'admin123') {
-        usuarioAtual = { nome: 'Administrador', email, tipo: 'admin' };
+        usuarioAtual = { id: 0, nome: 'Administrador', email, tipo: 'admin' };
         showMsg('msgLogin', '✅ Login como Admin! Redirecionando...', 'success');
         setTimeout(abrirAdmin, 1000);
     } else {
-        usuarioAtual = { nome: email.split('@')[0], email, tipo: 'cliente', telefone: '', endereco: '', bairro: '' };
+        usuarioAtual = { id: Date.now(), nome: email.split('@')[0], email, tipo: 'cliente', telefone: '', endereco: '', bairro: '' };
         showMsg('msgLogin', '✅ Login como Cliente! Redirecionando...', 'success');
         setTimeout(abrirCliente, 1000);
     }
@@ -1241,8 +1239,14 @@ function fazerCadastro(event) {
         return false;
     }
     
-    usuarioAtual = { nome, email, tipo: 'cliente', telefone: tel, endereco: end, bairro };
-    showMsg('msgCadastro', '✅ Cadastro simulado! Entrando...', 'success');
+    // Adicionar cliente no banco simulado
+    BANCO.clientes.push({
+        id: BANCO.clientes.length + 1,
+        nome, email, telefone: tel, bairro, created_at: new Date().toISOString().split('T')[0]
+    });
+    
+    usuarioAtual = { id: Date.now(), nome, email, tipo: 'cliente', telefone: tel, endereco: end, bairro };
+    showMsg('msgCadastro', '✅ Cadastro realizado! Entrando...', 'success');
     setTimeout(abrirCliente, 1000);
     return false;
 }
@@ -1283,92 +1287,115 @@ function adminNav(pagina, btn) {
     if (btn) btn.classList.add('active');
     
     if (pagina === 'dashboard') carregarDashboard();
-    if (pagina === 'agendamentos') preencherTabela('tabelaTodosAgendamentos', dadosFalsos.agendamentos, ['id','cliente','pet','servico','data','hora','valor','status']);
-    if (pagina === 'clientes') preencherTabela('tabelaClientes', dadosFalsos.clientes, ['id','nome','email','telefone','bairro']);
-    if (pagina === 'servicos') preencherTabela('tabelaServicos', dadosFalsos.servicos, ['id','nome','desc','preco','duracao']);
-    if (pagina === 'vendas') preencherTabela('tabelaVendas', dadosFalsos.vendas, ['id','cliente','item','tipo','valor','status','data']);
+    if (pagina === 'agendamentos') preencherTabela('tabelaTodosAgendamentos', BANCO.agendamentos, ['id','cliente_nome','pet_nome','servico_nome','data_agendamento','hora_agendamento','valor_total','status']);
+    if (pagina === 'clientes') preencherTabela('tabelaClientes', BANCO.clientes, ['id','nome','email','telefone','bairro']);
+    if (pagina === 'servicos') preencherTabela('tabelaServicos', BANCO.servicos, ['id','nome','desc','preco','duracao']);
+    if (pagina === 'vendas') preencherTabela('tabelaVendas', BANCO.vendas, ['id','cliente_nome','item_nome','tipo','valor_total','status_pagamento','data_venda']);
 }
 
-function preencherTabela(id, array, campos) {
+function preencherTabela(idTabela, array, campos) {
     let html = '';
     array.forEach(item => {
         html += '<tr>';
-        campos.forEach(c => {
-            let v = item[c];
-            if (c === 'valor' || c === 'preco') v = '<span class="text-pink">R$ ' + parseFloat(v).toFixed(2) + '</span>';
-            if (c === 'status') {
-                let cls = 'info';
-                if (v === 'confirmado' || v === 'pago') cls = 'success';
-                else if (v === 'pendente') cls = 'warning';
-                else if (v === 'cancelado') cls = 'danger';
-                v = '<span class="badge badge-' + cls + '">' + v + '</span>';
+        campos.forEach(campo => {
+            let valor = item[campo] || '-';
+            
+            // Formatar valor monetário
+            if (campo === 'valor_total' || campo === 'preco') {
+                valor = '<span class="text-pink">R$ ' + parseFloat(valor).toFixed(2) + '</span>';
             }
-            html += '<td>' + v + '</td>';
+            
+            // Formatar status
+            if (campo === 'status' || campo === 'status_pagamento') {
+                let classeBadge = 'info';
+                if (valor === 'confirmado' || valor === 'pago' || valor === 'ativo') classeBadge = 'success';
+                else if (valor === 'pendente') classeBadge = 'warning';
+                else if (valor === 'cancelado' || valor === 'inativo') classeBadge = 'danger';
+                else if (valor === 'concluido') classeBadge = 'info';
+                valor = '<span class="badge badge-' + classeBadge + '">' + valor + '</span>';
+            }
+            
+            // Formatar data
+            if (campo === 'data_agendamento' || campo === 'created_at' || campo === 'data_venda') {
+                if (valor && valor.includes('-')) {
+                    valor = valor.split('-').reverse().join('/');
+                }
+            }
+            
+            html += '<td>' + valor + '</td>';
         });
         html += '</tr>';
     });
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = html;
+    
+    const tabela = document.getElementById(idTabela);
+    if (tabela) tabela.innerHTML = html || '<tr><td colspan="' + campos.length + '" style="text-align:center;padding:40px;">Nenhum registro encontrado</td></tr>';
 }
 
 // ============ DASHBOARD ============
 function carregarDashboard() {
-    preencherTabela('tabelaAgendamentos', dadosFalsos.agendamentos, ['id','cliente','pet','servico','data','valor','status']);
+    // Preencher tabela de agendamentos recentes
+    preencherTabela('tabelaAgendamentos', BANCO.agendamentos.slice(0, 5), ['id','cliente_nome','pet_nome','servico_nome','data_agendamento','valor_total','status']);
     
     // Gráfico de Velas
-    const velasEl = document.getElementById('chart-velas');
-    if (velasEl && typeof LightweightCharts !== 'undefined') {
-        velasEl.innerHTML = '';
-        const chart = LightweightCharts.createChart(velasEl, {
-            layout: { background: { type: 'solid', color: 'transparent' }, textColor: 'rgba(255,255,255,0.4)' },
-            grid: { vertLines: { color: 'rgba(255,255,255,0.04)' }, horzLines: { color: 'rgba(255,255,255,0.04)' } },
-            crosshair: { mode: 0 },
-        });
-        const cs = chart.addCandlestickSeries({ upColor: '#4caf50', downColor: '#f44336', borderDownColor: '#f44336', borderUpColor: '#4caf50', wickDownColor: '#f44336', wickUpColor: '#4caf50' });
-        const data = [];
-        const hoje = new Date();
-        for (let i = 30; i >= 0; i--) {
-            const d = new Date(hoje); d.setDate(d.getDate() - i);
-            const o = 80 + Math.random() * 40, c = 80 + Math.random() * 40;
-            data.push({ time: Math.floor(d.getTime() / 1000), open: o, high: Math.max(o, c) + Math.random() * 15, low: Math.min(o, c) - Math.random() * 15, close: c });
+    setTimeout(() => {
+        const velasEl = document.getElementById('chart-velas');
+        if (velasEl && typeof LightweightCharts !== 'undefined') {
+            velasEl.innerHTML = '';
+            const chart = LightweightCharts.createChart(velasEl, {
+                layout: { background: { type: 'solid', color: 'transparent' }, textColor: 'rgba(255,255,255,0.4)' },
+                grid: { vertLines: { color: 'rgba(255,255,255,0.04)' }, horzLines: { color: 'rgba(255,255,255,0.04)' } },
+                crosshair: { mode: 0 },
+            });
+            const cs = chart.addCandlestickSeries({ upColor: '#4caf50', downColor: '#f44336', borderDownColor: '#f44336', borderUpColor: '#4caf50', wickDownColor: '#f44336', wickUpColor: '#4caf50' });
+            const data = [];
+            const hoje = new Date();
+            for (let i = 30; i >= 0; i--) {
+                const d = new Date(hoje); d.setDate(d.getDate() - i);
+                const o = 80 + Math.random() * 40, c = 80 + Math.random() * 40;
+                data.push({ time: Math.floor(d.getTime() / 1000), open: o, high: Math.max(o, c) + Math.random() * 15, low: Math.min(o, c) - Math.random() * 15, close: c });
+            }
+            cs.setData(data);
+            chart.timeScale().fitContent();
         }
-        cs.setData(data);
-        chart.timeScale().fitContent();
-    }
+    }, 500);
     
     // Gráfico de Barras
-    const barEl = document.getElementById('chart-barras');
-    if (barEl && typeof ApexCharts !== 'undefined') {
-        barEl.innerHTML = '';
-        new ApexCharts(barEl, {
-            chart: { type: 'bar', height: 350, background: 'transparent', foreColor: 'rgba(255,255,255,0.5)', toolbar: { show: false } },
-            series: [{ data: [4500, 3200, 2800, 2100, 1500] }],
-            xaxis: { categories: ['Banho','Tosa','Consulta','Hidratação','Outros'] },
-            colors: ['#f093fb','#f5576c','#4facfe','#4caf50','#ffd700'],
-            plotOptions: { bar: { borderRadius: 10, distributed: true } },
-            dataLabels: { enabled: true, formatter: v => 'R$ ' + v },
-            tooltip: { theme: 'dark' },
-            legend: { show: false }
-        }).render();
-    }
+    setTimeout(() => {
+        const barEl = document.getElementById('chart-barras');
+        if (barEl && typeof ApexCharts !== 'undefined') {
+            barEl.innerHTML = '';
+            new ApexCharts(barEl, {
+                chart: { type: 'bar', height: 350, background: 'transparent', foreColor: 'rgba(255,255,255,0.5)', toolbar: { show: false } },
+                series: [{ data: [4500, 3200, 2800, 2100, 1500] }],
+                xaxis: { categories: ['Banho','Tosa','Consulta','Hidratação','Outros'] },
+                colors: ['#f093fb','#f5576c','#4facfe','#4caf50','#ffd700'],
+                plotOptions: { bar: { borderRadius: 10, distributed: true } },
+                dataLabels: { enabled: true, formatter: v => 'R$ ' + v },
+                tooltip: { theme: 'dark' },
+                legend: { show: false }
+            }).render();
+        }
+    }, 500);
     
     // Gráfico Donut
-    const donutEl = document.getElementById('chart-donut');
-    if (donutEl && typeof ApexCharts !== 'undefined') {
-        donutEl.innerHTML = '';
-        new ApexCharts(donutEl, {
-            chart: { type: 'donut', height: 350, background: 'transparent' },
-            series: [45, 20, 30, 5],
-            labels: ['Confirmados','Pendentes','Concluídos','Cancelados'],
-            colors: ['#4caf50','#ffc107','#4facfe','#f44336'],
-            stroke: { width: 3, colors: ['#0f0f1a'] },
-            legend: { position: 'bottom', labels: { colors: 'rgba(255,255,255,0.7)' } },
-            tooltip: { theme: 'dark' }
-        }).render();
-    }
+    setTimeout(() => {
+        const donutEl = document.getElementById('chart-donut');
+        if (donutEl && typeof ApexCharts !== 'undefined') {
+            donutEl.innerHTML = '';
+            new ApexCharts(donutEl, {
+                chart: { type: 'donut', height: 350, background: 'transparent' },
+                series: [45, 20, 30, 5],
+                labels: ['Confirmados','Pendentes','Concluídos','Cancelados'],
+                colors: ['#4caf50','#ffc107','#4facfe','#f44336'],
+                stroke: { width: 3, colors: ['#0f0f1a'] },
+                legend: { position: 'bottom', labels: { colors: 'rgba(255,255,255,0.7)' } },
+                tooltip: { theme: 'dark' }
+            }).render();
+        }
+    }, 500);
 }
 
-// ============ CLIENTE NAV ============
+// ============ CLIENTE ============
 function clienteNav(pagina, btn) {
     document.querySelectorAll('#clienteScreen .cliente-section').forEach(s => s.classList.remove('active'));
     const sec = document.getElementById('cliente-' + pagina);
@@ -1377,6 +1404,7 @@ function clienteNav(pagina, btn) {
     document.querySelectorAll('#clienteScreen .nav-item').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     
+    if (pagina === 'agendamentos') carregarMeusAgendamentos();
     if (pagina === 'produtos') carregarProdutos();
     if (pagina === 'perfil') carregarPerfil();
 }
@@ -1384,58 +1412,146 @@ function clienteNav(pagina, btn) {
 function atualizarPreco() {
     const sel = document.getElementById('servicoSelect');
     const opt = sel.options[sel.selectedIndex];
-    document.getElementById('valorServico').textContent = opt.dataset.preco ? 'R$ ' + parseFloat(opt.dataset.preco).toFixed(2) : 'R$ 0,00';
+    const preco = opt.dataset.preco;
+    document.getElementById('valorServico').textContent = preco ? 'R$ ' + parseFloat(preco).toFixed(2) : 'R$ 0,00';
 }
 
 function verificarHorario() {
     const data = document.getElementById('dataAgendamento').value;
     const hora = document.getElementById('horaAgendamento').value;
     const msg = document.getElementById('msgDisponibilidade');
-    if (!data || !hora) { msg.className = 'disponibilidade'; return; }
-    msg.className = 'disponibilidade mostrar ok';
-    msg.textContent = '✅ Horário disponível! (Simulação)';
+    
+    if (!data || !hora) {
+        msg.className = 'disponibilidade';
+        return;
+    }
+    
+    // Verificar se horário está ocupado
+    const ocupado = BANCO.agendamentos.some(a => 
+        a.data_agendamento === data && 
+        a.hora_agendamento === hora && 
+        a.status !== 'cancelado'
+    );
+    
+    if (ocupado) {
+        msg.className = 'disponibilidade mostrar erro';
+        msg.textContent = '❌ Horário já agendado! Escolha outro horário.';
+    } else {
+        msg.className = 'disponibilidade mostrar ok';
+        msg.textContent = '✅ Horário disponível!';
+    }
 }
 
 function realizarAgendamento() {
     const sel = document.getElementById('servicoSelect');
     const opt = sel.options[sel.selectedIndex];
-    const nome = document.getElementById('petNome').value;
-    const tipo = document.getElementById('petTipo').value;
+    const servicoNome = opt.text.split(' - ')[0];
+    const preco = parseFloat(opt.dataset.preco);
+    const petNome = document.getElementById('petNome').value;
+    const petTipo = document.getElementById('petTipo').value;
     const data = document.getElementById('dataAgendamento').value;
     const hora = document.getElementById('horaAgendamento').value;
-    const end = document.getElementById('enderecoAgendamento').value;
+    const endereco = document.getElementById('enderecoAgendamento').value;
+    const obs = document.getElementById('observacoes').value;
     
-    if (!opt.dataset.preco || !nome || !data || !hora || !end) {
-        mostrarToast('⚠️ Preencha todos os campos!', 'error');
+    if (!preco || !petNome || !data || !hora || !endereco) {
+        mostrarToast('⚠️ Preencha todos os campos obrigatórios!', 'error');
         return;
     }
     
-    dadosFalsos.meusAgendamentos.push({
-        pet_nome: nome, pet_tipo: tipo,
-        servico_nome: opt.text.split(' - ')[0],
-        data_agendamento: data, hora_agendamento: hora,
-        valor_total: parseFloat(opt.dataset.preco),
-        status: 'pendente', endereco_entrega: end
+    // Verificar disponibilidade
+    const ocupado = BANCO.agendamentos.some(a => 
+        a.data_agendamento === data && 
+        a.hora_agendamento === hora && 
+        a.status !== 'cancelado'
+    );
+    
+    if (ocupado) {
+        mostrarToast('❌ Horário já ocupado! Escolha outro.', 'error');
+        return;
+    }
+    
+    // Criar novo agendamento
+    const novoAgendamento = {
+        id: BANCO.agendamentos.length + 1,
+        cliente_nome: usuarioAtual.nome,
+        pet_nome: petNome,
+        pet_tipo: petTipo,
+        servico_nome: servicoNome,
+        data_agendamento: data,
+        hora_agendamento: hora,
+        valor_total: preco,
+        status: 'pendente',
+        endereco_entrega: endereco
+    };
+    
+    // Adicionar no BANCO (compartilhado com admin)
+    BANCO.agendamentos.push(novoAgendamento);
+    
+    // Adicionar venda
+    BANCO.vendas.push({
+        id: BANCO.vendas.length + 1,
+        cliente_nome: usuarioAtual.nome,
+        item_nome: servicoNome,
+        tipo: 'servico',
+        valor_total: preco,
+        forma_pagamento: 'Pendente',
+        status_pagamento: 'pendente',
+        data_venda: new Date().toISOString().split('T')[0]
     });
     
-    mostrarToast('✅ Agendamento simulado com sucesso!', 'success');
+    // Atualizar total de faturamento
+    mostrarToast('✅ Agendamento realizado com sucesso!', 'success');
+    
+    // Limpar formulário
     document.getElementById('petNome').value = '';
     document.getElementById('dataAgendamento').value = '';
     document.getElementById('horaAgendamento').value = '';
     document.getElementById('observacoes').value = '';
+    document.getElementById('enderecoAgendamento').value = '';
     document.getElementById('valorServico').textContent = 'R$ 0,00';
     document.getElementById('msgDisponibilidade').className = 'disponibilidade';
     sel.value = '';
+    
+    // Atualizar lista de agendamentos
+    carregarMeusAgendamentos();
+}
+
+function carregarMeusAgendamentos() {
+    const container = document.getElementById('listaAgendamentos');
+    
+    // Filtrar agendamentos do cliente atual
+    const meusAgendamentos = BANCO.agendamentos.filter(a => 
+        a.cliente_nome === usuarioAtual.nome
+    );
+    
+    if (meusAgendamentos.length === 0) {
+        container.innerHTML = '<div class="vazio">📅 Nenhum agendamento ainda<br><small>Faça seu primeiro agendamento!</small></div>';
+        return;
+    }
+    
+    container.innerHTML = meusAgendamentos.reverse().map(a => `
+        <div class="agendamento-item">
+            <div>
+                <h4 style="margin-bottom:5px;">🐾 ${a.pet_nome} (${a.pet_tipo})</h4>
+                <p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📋 ${a.servico_nome}</p>
+                <p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📅 ${a.data_agendamento.split('-').reverse().join('/')} às ${a.hora_agendamento}</p>
+                <p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📍 ${a.endereco_entrega}</p>
+                <p style="color:#f093fb;font-weight:700;font-size:18px;">💰 R$ ${a.valor_total.toFixed(2)}</p>
+            </div>
+            <span class="badge badge-${a.status === 'confirmado' ? 'success' : a.status === 'pendente' ? 'warning' : a.status === 'cancelado' ? 'danger' : 'info'}">${a.status}</span>
+        </div>
+    `).join('');
 }
 
 function carregarProdutos() {
     const produtos = [
-        { nome:'Ração Premium', desc:'15kg', preco:89.90, emoji:'🦴', cor:'#ff9a9e', badge:'MAIS VENDIDO' },
-        { nome:'Brinquedo Kong', desc:'Resistente', preco:45.00, emoji:'🎾', cor:'#a1c4fd', badge:'RESISTENTE' },
-        { nome:'Shampoo Pet', desc:'500ml', preco:25.00, emoji:'🧴', cor:'#84fab0', badge:'NOVO' },
-        { nome:'Coleira Premium', desc:'Ajustável', preco:35.00, emoji:'🔗', cor:'#fccb90', badge:'PREMIUM' },
-        { nome:'Cama Conforto', desc:'Médio', preco:120.00, emoji:'🛏️', cor:'#f6d365', badge:'CONFORTO' },
-        { nome:'Petiscos', desc:'200g', preco:15.00, emoji:'🍖', cor:'#e0c3fc', badge:'NATURAL' }
+        { nome:'Ração Premium', desc:'Ração super premium 15kg', preco:89.90, emoji:'🦴', cor:'#ff9a9e', badge:'MAIS VENDIDO' },
+        { nome:'Brinquedo Kong', desc:'Resistente para cães', preco:45.00, emoji:'🎾', cor:'#a1c4fd', badge:'RESISTENTE' },
+        { nome:'Shampoo Pet', desc:'Shampoo neutro 500ml', preco:25.00, emoji:'🧴', cor:'#84fab0', badge:'NOVO' },
+        { nome:'Coleira Premium', desc:'Ajustável com identificação', preco:35.00, emoji:'🔗', cor:'#fccb90', badge:'PREMIUM' },
+        { nome:'Cama Conforto', desc:'Almofadada tamanho médio', preco:120.00, emoji:'🛏️', cor:'#f6d365', badge:'CONFORTO' },
+        { nome:'Petiscos Natural', desc:'Naturais 200g', preco:15.00, emoji:'🍖', cor:'#e0c3fc', badge:'NATURAL' }
     ];
     
     document.getElementById('listaProdutos').innerHTML = produtos.map(p => `
@@ -1445,10 +1561,26 @@ function carregarProdutos() {
                 <h4>${p.nome}</h4>
                 <p>${p.desc}</p>
                 <div class="produto-preco">R$ ${p.preco.toFixed(2)}</div>
-                <button class="btn-comprar" onclick="mostrarToast('🛒 ${p.nome} adicionado!','info')">Comprar</button>
+                <button class="btn-comprar" onclick="comprarProduto('${p.nome}', ${p.preco})">🛒 Comprar</button>
             </div>
         </div>
     `).join('');
+}
+
+function comprarProduto(nome, preco) {
+    // Adicionar venda no banco
+    BANCO.vendas.push({
+        id: BANCO.vendas.length + 1,
+        cliente_nome: usuarioAtual.nome,
+        item_nome: nome,
+        tipo: 'produto',
+        valor_total: preco,
+        forma_pagamento: 'Pendente',
+        status_pagamento: 'pendente',
+        data_venda: new Date().toISOString().split('T')[0]
+    });
+    
+    mostrarToast('🛒 ' + nome + ' adicionado! - R$ ' + preco.toFixed(2), 'success');
 }
 
 function carregarPerfil() {
@@ -1458,7 +1590,7 @@ function carregarPerfil() {
         <div class="perfil-item"><label>Telefone</label><div class="valor">${usuarioAtual.telefone || '-'}</div></div>
         <div class="perfil-item"><label>Endereço</label><div class="valor">${usuarioAtual.endereco || '-'}</div></div>
         <div class="perfil-item"><label>Bairro</label><div class="valor">${usuarioAtual.bairro || '-'}</div></div>
-        <div class="perfil-item"><label>Plano</label><div class="valor" style="color:#4caf50;">✨ Premium</div></div>
+        <div class="perfil-item"><label>Total de Agendamentos</label><div class="valor" style="color:#4caf50;">${BANCO.agendamentos.filter(a => a.cliente_nome === usuarioAtual.nome).length} agendamentos</div></div>
     `;
 }
 
@@ -1471,9 +1603,11 @@ function mostrarToast(msg, tipo) {
 }
 
 // ============ INICIAR ============
-console.log('🐾 Pet Shop Pro - Sistema Completo Carregado!');
+console.log('🐾 Pet Shop Pro carregado!');
 console.log('👑 Admin: admin@petshop.com / admin123');
-console.log('👤 Cliente: qualquer email / qualquer senha');
+console.log('👤 Cliente: qualquer email / senha');
+console.log('💾 Banco de dados simulado compartilhado!');
+</script>
 </script>
 
 </body>
