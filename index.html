@@ -43,7 +43,6 @@
             pointer-events: none;
         }
 
-        /* ============ LOGIN ============ */
         .login-screen {
             position: relative;
             z-index: 1;
@@ -88,7 +87,6 @@
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
-            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 3px;
         }
@@ -134,11 +132,7 @@
             font-family: 'Inter', sans-serif;
         }
 
-        .tab.active {
-            background: var(--gradient-1);
-            color: #fff;
-        }
-
+        .tab.active { background: var(--gradient-1); color: #fff; }
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
 
@@ -148,7 +142,6 @@
         }
 
         .input-group { margin-bottom: 14px; }
-
         .input-group label {
             display: block;
             margin-bottom: 6px;
@@ -171,11 +164,7 @@
             font-family: 'Inter', sans-serif;
         }
 
-        .input-group input:focus {
-            outline: none;
-            border-color: #f093fb;
-        }
-
+        .input-group input:focus { outline: none; border-color: #f093fb; }
         .input-group input::placeholder { color: rgba(255,255,255,0.2); }
 
         .btn {
@@ -211,10 +200,10 @@
         .msg.success { background: rgba(76,175,80,0.15); color: #4caf50; border: 1px solid rgba(76,175,80,0.3); }
         .msg.error { background: rgba(244,67,54,0.15); color: #f44336; border: 1px solid rgba(244,67,54,0.3); }
 
-        /* ============ APP SCREEN ============ */
+        /* APP SCREEN */
         .app-screen { display: none; }
 
-        /* ============ MOBILE HEADER ============ */
+        /* MOBILE HEADER */
         .mobile-header {
             display: none;
             background: rgba(8,8,16,0.95);
@@ -237,7 +226,6 @@
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
-            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -275,13 +263,9 @@
             white-space: nowrap;
         }
 
-        .mobile-nav-btn.active {
-            background: var(--gradient-1);
-            color: #fff;
-            border-color: transparent;
-        }
+        .mobile-nav-btn.active { background: var(--gradient-1); color: #fff; border-color: transparent; }
 
-        /* ============ SIDEBAR (DESKTOP) ============ */
+        /* SIDEBAR */
         .sidebar {
             width: 260px;
             background: rgba(8,8,16,0.95);
@@ -294,17 +278,8 @@
             flex-direction: column;
         }
 
-        .sidebar-header {
-            padding: 22px 18px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .sidebar-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
+        .sidebar-header { padding: 22px 18px; border-bottom: 1px solid var(--border); }
+        .sidebar-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 
         .logo-icon-wrap {
             width: 40px; height: 40px;
@@ -321,7 +296,6 @@
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
-            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -399,10 +373,7 @@
 
         .nav-item.active .nav-icon-box { background: var(--gradient-1); }
 
-        .sidebar-footer {
-            padding: 12px 18px;
-            border-top: 1px solid var(--border);
-        }
+        .sidebar-footer { padding: 12px 18px; border-top: 1px solid var(--border); }
 
         .btn-logout {
             width: 100%;
@@ -421,7 +392,7 @@
             font-family: 'Inter', sans-serif;
         }
 
-        /* ============ MAIN CONTENT ============ */
+        /* MAIN CONTENT */
         .main-content {
             margin-left: 260px;
             padding: 20px 25px;
@@ -445,12 +416,10 @@
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
-            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 20px;
         }
 
-        /* STATS */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -465,20 +434,9 @@
             padding: 18px;
         }
 
-        .stat-card::before {
-            content: '';
-            display: block;
-            width: 100%;
-            height: 2px;
-            background: var(--gradient-1);
-            margin-bottom: 12px;
-            border-radius: 1px;
-        }
-
-        .stat-value { font-size: 26px; font-weight: 900; margin-bottom: 2px; }
+        .stat-value { font-size: 26px; font-weight: 900; margin-bottom: 2px; margin-top: 10px; }
         .stat-label { color: var(--text); font-size: 9px; text-transform: uppercase; letter-spacing: 2px; }
 
-        /* CHARTS */
         .charts-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -497,7 +455,6 @@
         .chart-body { height: 280px; }
         .chart-full { grid-column: 1 / -1; }
 
-        /* TABLES */
         .table-card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -506,18 +463,8 @@
             margin-bottom: 20px;
         }
 
-        .table-header {
-            padding: 14px 18px;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
+        .table-header { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; }
+        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
         table { width: 100%; border-collapse: collapse; min-width: 600px; }
         th {
@@ -606,13 +553,7 @@
             border-radius: 16px;
             overflow: hidden;
         }
-        .produto-img {
-            height: 130px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 50px;
-        }
+        .produto-img { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 50px; }
         .produto-info { padding: 12px; text-align: center; }
         .produto-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
         .produto-info p { color: var(--text); font-size: 10px; margin-bottom: 6px; }
@@ -707,14 +648,10 @@
         .toast-error { background: rgba(244,67,54,0.9); }
         .toast-info { background: rgba(79,172,254,0.9); }
 
-        /* ============ RESPONSIVO ============ */
         @media (max-width: 768px) {
             .sidebar { display: none; }
             .mobile-header { display: block; }
-            .main-content {
-                margin-left: 0;
-                padding: 15px;
-            }
+            .main-content { margin-left: 0; padding: 15px; }
             .page-title { font-size: 22px; margin-bottom: 15px; }
             .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
             .stat-card { padding: 14px; }
@@ -724,20 +661,15 @@
             .form-grid { grid-template-columns: 1fr; }
             .produtos-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
             .produto-img { height: 100px; font-size: 40px; }
-            .produto-info h4 { font-size: 12px; }
-            .produto-preco { font-size: 16px; }
             .perfil-grid { grid-template-columns: 1fr 1fr; }
             .agendamento-item { flex-direction: column; text-align: center; }
             .login-card { padding: 22px 18px; }
-            .login-logo { width: 55px; height: 55px; font-size: 28px; }
-            .login-card h1 { font-size: 22px; }
         }
 
         @media (max-width: 400px) {
             .stats-grid { grid-template-columns: 1fr; }
             .produtos-grid { grid-template-columns: 1fr; }
             .perfil-grid { grid-template-columns: 1fr; }
-            .mobile-nav-btn { font-size: 10px; padding: 6px 10px; }
         }
     </style>
 </head>
@@ -745,7 +677,7 @@
 
 <div id="vanta-bg"></div>
 
-<!-- ============ LOGIN ============ -->
+<!-- LOGIN -->
 <div id="loginScreen" class="login-screen">
     <div class="login-card">
         <div class="login-logo">🐾</div>
@@ -754,7 +686,7 @@
         
         <div class="demo-info">
             <p>🔑 <strong>MODO DEMONSTRAÇÃO</strong></p>
-            <p>Admin: <strong>admin@petshop.com</strong> / <strong>admin123</strong></p>
+            <p>Admin: <strong>admin</strong> / <strong>123</strong></p>
             <p>Cliente: <strong>qualquer email e senha</strong></p>
         </div>
         
@@ -764,14 +696,14 @@
         </div>
         
         <div id="tab-login" class="tab-content active">
-            <form id="formLogin" onsubmit="return loginSubmit(event)">
+            <form onsubmit="return loginSubmit(event)">
                 <div class="input-group">
                     <label>📧 Email</label>
-                    <input type="email" id="loginEmail" placeholder="admin@petshop.com" required autocomplete="email">
+                    <input type="email" id="loginEmail" placeholder="admin" required>
                 </div>
                 <div class="input-group">
                     <label>🔒 Senha</label>
-                    <input type="password" id="loginSenha" placeholder="Digite a senha" required>
+                    <input type="password" id="loginSenha" placeholder="123" required>
                 </div>
                 <div id="msgLogin" class="msg"></div>
                 <button type="submit" class="btn">Entrar</button>
@@ -779,31 +711,13 @@
         </div>
         
         <div id="tab-register" class="tab-content">
-            <form id="formCadastro" onsubmit="return cadastroSubmit(event)">
-                <div class="input-group">
-                    <label>👤 Nome</label>
-                    <input type="text" id="cadNome" placeholder="Seu nome" required>
-                </div>
-                <div class="input-group">
-                    <label>📧 Email</label>
-                    <input type="email" id="cadEmail" placeholder="seu@email.com" required autocomplete="email">
-                </div>
-                <div class="input-group">
-                    <label>📱 Telefone</label>
-                    <input type="tel" id="cadTelefone" placeholder="(11) 99999-9999">
-                </div>
-                <div class="input-group">
-                    <label>📍 Endereço</label>
-                    <input type="text" id="cadEndereco" placeholder="Rua, número">
-                </div>
-                <div class="input-group">
-                    <label>🏘️ Bairro</label>
-                    <input type="text" id="cadBairro" placeholder="Seu bairro">
-                </div>
-                <div class="input-group">
-                    <label>🔒 Senha</label>
-                    <input type="password" id="cadSenha" placeholder="Crie uma senha" required>
-                </div>
+            <form onsubmit="return cadastroSubmit(event)">
+                <div class="input-group"><label>👤 Nome</label><input type="text" id="cadNome" placeholder="Seu nome" required></div>
+                <div class="input-group"><label>📧 Email</label><input type="email" id="cadEmail" placeholder="seu@email.com" required></div>
+                <div class="input-group"><label>📱 Telefone</label><input type="tel" id="cadTelefone" placeholder="(11) 99999-9999"></div>
+                <div class="input-group"><label>📍 Endereço</label><input type="text" id="cadEndereco" placeholder="Rua, número"></div>
+                <div class="input-group"><label>🏘️ Bairro</label><input type="text" id="cadBairro" placeholder="Seu bairro"></div>
+                <div class="input-group"><label>🔒 Senha</label><input type="password" id="cadSenha" placeholder="Crie uma senha" required></div>
                 <div id="msgCadastro" class="msg"></div>
                 <button type="submit" class="btn">Criar Conta</button>
             </form>
@@ -811,9 +725,8 @@
     </div>
 </div>
 
-<!-- ============ ADMIN ============ -->
+<!-- ADMIN -->
 <div id="adminScreen" class="app-screen">
-    <!-- MOBILE HEADER -->
     <div class="mobile-header">
         <div class="mobile-header-top">
             <span class="mobile-logo">🐾 Pet Shop Pro</span>
@@ -829,7 +742,6 @@
         </div>
     </div>
 
-    <!-- SIDEBAR DESKTOP -->
     <aside class="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
@@ -838,159 +750,69 @@
             </div>
             <div class="user-mini-card">
                 <div class="user-avatar" id="adminAvatar">A</div>
-                <div>
-                    <div class="user-name" id="adminName">Admin</div>
-                    <div class="user-role">● Online</div>
-                </div>
+                <div><div class="user-name" id="adminName">Admin</div><div class="user-role">● Online</div></div>
             </div>
         </div>
         
         <nav class="sidebar-nav">
             <p class="nav-section-title">📊 Principal</p>
-            <button class="nav-item active" onclick="adminNav('dashboard', this)">
-                <span class="nav-icon-box"><i class="fas fa-chart-pie"></i></span>
-                <span>Dashboard</span>
-            </button>
-            
+            <button class="nav-item active" onclick="adminNav('dashboard', this)"><span class="nav-icon-box"><i class="fas fa-chart-pie"></i></span><span>Dashboard</span></button>
             <p class="nav-section-title">📋 Gerenciamento</p>
-            <button class="nav-item" onclick="adminNav('agendamentos', this)">
-                <span class="nav-icon-box"><i class="fas fa-calendar-check"></i></span>
-                <span>Agendamentos</span>
-            </button>
-            <button class="nav-item" onclick="adminNav('clientes', this)">
-                <span class="nav-icon-box"><i class="fas fa-users"></i></span>
-                <span>Clientes</span>
-            </button>
-            <button class="nav-item" onclick="adminNav('servicos', this)">
-                <span class="nav-icon-box"><i class="fas fa-scissors"></i></span>
-                <span>Serviços</span>
-            </button>
-            <button class="nav-item" onclick="adminNav('vendas', this)">
-                <span class="nav-icon-box"><i class="fas fa-dollar-sign"></i></span>
-                <span>Vendas</span>
-            </button>
+            <button class="nav-item" onclick="adminNav('agendamentos', this)"><span class="nav-icon-box"><i class="fas fa-calendar-check"></i></span><span>Agendamentos</span></button>
+            <button class="nav-item" onclick="adminNav('clientes', this)"><span class="nav-icon-box"><i class="fas fa-users"></i></span><span>Clientes</span></button>
+            <button class="nav-item" onclick="adminNav('servicos', this)"><span class="nav-icon-box"><i class="fas fa-scissors"></i></span><span>Serviços</span></button>
+            <button class="nav-item" onclick="adminNav('vendas', this)"><span class="nav-icon-box"><i class="fas fa-dollar-sign"></i></span><span>Vendas</span></button>
         </nav>
         
         <div class="sidebar-footer">
-            <button class="btn-logout" onclick="voltarLogin()">
-                <i class="fas fa-sign-out-alt"></i> <span>Sair</span>
-            </button>
+            <button class="btn-logout" onclick="voltarLogin()"><i class="fas fa-sign-out-alt"></i> <span>Sair</span></button>
         </div>
     </aside>
 
     <main class="main-content">
-        <!-- DASHBOARD -->
         <section id="admin-dashboard" class="section active">
             <h1 class="page-title">📊 Dashboard</h1>
             <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-value" style="color:#4caf50;" id="totalFaturamento">R$ 0</div>
-                    <div class="stat-label">Faturamento</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="totalClientes">0</div>
-                    <div class="stat-label">Clientes</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="totalAgendamentos">0</div>
-                    <div class="stat-label">Agendamentos</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="totalVendas">0</div>
-                    <div class="stat-label">Vendas</div>
-                </div>
+                <div class="stat-card"><div class="stat-value" style="color:#4caf50;" id="totalFaturamento">R$ 0</div><div class="stat-label">Faturamento</div></div>
+                <div class="stat-card"><div class="stat-value" id="totalClientes">0</div><div class="stat-label">Clientes</div></div>
+                <div class="stat-card"><div class="stat-value" id="totalAgendamentos">0</div><div class="stat-label">Agendamentos</div></div>
+                <div class="stat-card"><div class="stat-value" id="totalVendas">0</div><div class="stat-label">Vendas</div></div>
             </div>
             
             <div class="charts-grid">
-                <div class="chart-card chart-full">
-                    <div class="chart-title">📈 Faturamento</div>
-                    <div class="chart-body" id="chart-velas"></div>
-                </div>
-            </div>
-            
-            <div class="charts-grid">
-                <div class="chart-card">
-                    <div class="chart-title">🏆 Serviços</div>
-                    <div class="chart-body" id="chart-barras"></div>
-                </div>
-                <div class="chart-card">
-                    <div class="chart-title">🎯 Status</div>
-                    <div class="chart-body" id="chart-donut"></div>
-                </div>
+                <div class="chart-card chart-full"><div class="chart-title">📈 Faturamento</div><div class="chart-body" id="chart-velas"></div></div>
             </div>
             
             <div class="table-card">
                 <div class="table-header">📅 Agendamentos Recentes</div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead>
-                        <tbody id="tabelaAgendamentos"><tr><td colspan="7" class="vazio">Carregando...</td></tr></tbody>
-                    </table>
-                </div>
+                <div class="table-responsive"><table><thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead><tbody id="tabelaAgendamentos"></tbody></table></div>
             </div>
         </section>
         
-        <!-- AGENDAMENTOS -->
         <section id="admin-agendamentos" class="section">
             <h1 class="page-title">📅 Agendamentos</h1>
-            <div class="table-card">
-                <div class="table-header">Todos os Agendamentos</div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Hora</th><th>Valor</th><th>Status</th></tr></thead>
-                        <tbody id="tabelaTodosAgendamentos"></tbody>
-                    </table>
-                </div>
-            </div>
+            <div class="table-card"><div class="table-header">Todos</div><div class="table-responsive"><table><thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Hora</th><th>Valor</th><th>Status</th></tr></thead><tbody id="tabelaTodosAgendamentos"></tbody></table></div></div>
         </section>
         
-        <!-- CLIENTES -->
         <section id="admin-clientes" class="section">
             <h1 class="page-title">👥 Clientes</h1>
-            <div class="table-card">
-                <div class="table-header">Lista de Clientes</div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Telefone</th><th>Bairro</th></tr></thead>
-                        <tbody id="tabelaClientes"></tbody>
-                    </table>
-                </div>
-            </div>
+            <div class="table-card"><div class="table-header">Lista</div><div class="table-responsive"><table><thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Telefone</th><th>Bairro</th></tr></thead><tbody id="tabelaClientes"></tbody></table></div></div>
         </section>
         
-        <!-- SERVIÇOS -->
         <section id="admin-servicos" class="section">
             <h1 class="page-title">🔧 Serviços</h1>
-            <div class="table-card">
-                <div class="table-header">Serviços Disponíveis</div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Preço</th><th>Duração</th></tr></thead>
-                        <tbody id="tabelaServicos"></tbody>
-                    </table>
-                </div>
-            </div>
+            <div class="table-card"><div class="table-header">Disponíveis</div><div class="table-responsive"><table><thead><tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Preço</th><th>Duração</th></tr></thead><tbody id="tabelaServicos"></tbody></table></div></div>
         </section>
         
-        <!-- VENDAS -->
         <section id="admin-vendas" class="section">
             <h1 class="page-title">💰 Vendas</h1>
-            <div class="table-card">
-                <div class="table-header">Histórico de Vendas</div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>ID</th><th>Cliente</th><th>Item</th><th>Tipo</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead>
-                        <tbody id="tabelaVendas"></tbody>
-                    </table>
-                </div>
-            </div>
+            <div class="table-card"><div class="table-header">Histórico</div><div class="table-responsive"><table><thead><tr><th>ID</th><th>Cliente</th><th>Item</th><th>Tipo</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead><tbody id="tabelaVendas"></tbody></table></div></div>
         </section>
     </main>
 </div>
 
-<!-- ============ CLIENTE ============ -->
+<!-- CLIENTE -->
 <div id="clienteScreen" class="app-screen">
-    <!-- MOBILE HEADER -->
     <div class="mobile-header">
         <div class="mobile-header-top">
             <span class="mobile-logo">🐾 Pet Shop Pro</span>
@@ -1005,123 +827,60 @@
         </div>
     </div>
 
-    <!-- SIDEBAR DESKTOP -->
     <aside class="sidebar">
         <div class="sidebar-header">
-            <div class="sidebar-logo">
-                <div class="logo-icon-wrap">🐾</div>
-                <span class="logo-text">Pet Shop Pro</span>
-            </div>
+            <div class="sidebar-logo"><div class="logo-icon-wrap">🐾</div><span class="logo-text">Pet Shop Pro</span></div>
             <div class="user-mini-card">
                 <div class="user-avatar" id="clienteAvatar">C</div>
-                <div>
-                    <div class="user-name" id="clienteName">Cliente</div>
-                    <div class="user-role">✨ Premium</div>
-                </div>
+                <div><div class="user-name" id="clienteName">Cliente</div><div class="user-role">✨ Premium</div></div>
             </div>
         </div>
         
         <nav class="sidebar-nav">
             <p class="nav-section-title">📋 Menu</p>
-            <button class="nav-item active" onclick="clienteNav('agendar', this)">
-                <span class="nav-icon-box"><i class="fas fa-calendar-plus"></i></span>
-                <span>Agendar</span>
-            </button>
-            <button class="nav-item" onclick="clienteNav('agendamentos', this)">
-                <span class="nav-icon-box"><i class="fas fa-list-check"></i></span>
-                <span>Meus Agendamentos</span>
-            </button>
-            <button class="nav-item" onclick="clienteNav('produtos', this)">
-                <span class="nav-icon-box"><i class="fas fa-shopping-bag"></i></span>
-                <span>Produtos</span>
-            </button>
-            <button class="nav-item" onclick="clienteNav('perfil', this)">
-                <span class="nav-icon-box"><i class="fas fa-user"></i></span>
-                <span>Perfil</span>
-            </button>
+            <button class="nav-item active" onclick="clienteNav('agendar', this)"><span class="nav-icon-box"><i class="fas fa-calendar-plus"></i></span><span>Agendar</span></button>
+            <button class="nav-item" onclick="clienteNav('agendamentos', this)"><span class="nav-icon-box"><i class="fas fa-list-check"></i></span><span>Meus Agendamentos</span></button>
+            <button class="nav-item" onclick="clienteNav('produtos', this)"><span class="nav-icon-box"><i class="fas fa-shopping-bag"></i></span><span>Produtos</span></button>
+            <button class="nav-item" onclick="clienteNav('perfil', this)"><span class="nav-icon-box"><i class="fas fa-user"></i></span><span>Perfil</span></button>
         </nav>
         
         <div class="sidebar-footer">
-            <button class="btn-logout" onclick="voltarLogin()">
-                <i class="fas fa-sign-out-alt"></i> <span>Sair</span>
-            </button>
+            <button class="btn-logout" onclick="voltarLogin()"><i class="fas fa-sign-out-alt"></i> <span>Sair</span></button>
         </div>
     </aside>
 
     <main class="main-content">
-        <!-- AGENDAR -->
         <section id="cliente-agendar" class="cliente-section active">
             <h1 class="page-title">📅 Agendar Serviço</h1>
             <div class="glass-card">
                 <div class="form-grid">
-                    <div class="form-group">
-                        <label>🐶 Nome do Pet</label>
-                        <input type="text" id="petNome" placeholder="Nome do seu pet">
-                    </div>
-                    <div class="form-group">
-                        <label>🐕 Tipo</label>
-                        <select id="petTipo"><option>Cachorro</option><option>Gato</option><option>Outro</option></select>
-                    </div>
-                    <div class="form-group">
-                        <label>🔧 Serviço</label>
-                        <select id="servicoSelect" onchange="atualizarPreco()">
-                            <option value="">Selecione...</option>
-                            <option value="1" data-preco="50">Banho Simples - R$ 50</option>
-                            <option value="2" data-preco="80">Banho e Tosa - R$ 80</option>
-                            <option value="3" data-preco="70">Tosa Completa - R$ 70</option>
-                            <option value="4" data-preco="60">Hidratação - R$ 60</option>
-                            <option value="5" data-preco="120">Consulta Vet - R$ 120</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>💰 Valor</label>
-                        <div class="valor-display" id="valorServico">R$ 0,00</div>
-                    </div>
-                    <div class="form-group">
-                        <label>📅 Data</label>
-                        <input type="date" id="dataAgendamento" onchange="verificarHorario()">
-                    </div>
-                    <div class="form-group">
-                        <label>⏰ Hora</label>
-                        <select id="horaAgendamento" onchange="verificarHorario()">
-                            <option value="">Selecione...</option>
-                            <option>08:00</option><option>09:00</option><option>10:00</option>
-                            <option>11:00</option><option>13:00</option><option>14:00</option>
-                            <option>15:00</option><option>16:00</option><option>17:00</option>
-                        </select>
-                    </div>
-                    <div class="form-group full">
-                        <label>📍 Endereço</label>
-                        <input type="text" id="enderecoAgendamento" placeholder="Seu endereço completo">
-                    </div>
-                    <div class="form-group full">
-                        <label>📝 Observações</label>
-                        <textarea id="observacoes" rows="2" placeholder="Alguma observação?"></textarea>
-                    </div>
+                    <div class="form-group"><label>🐶 Nome do Pet</label><input type="text" id="petNome" placeholder="Nome do seu pet"></div>
+                    <div class="form-group"><label>🐕 Tipo</label><select id="petTipo"><option>Cachorro</option><option>Gato</option><option>Outro</option></select></div>
+                    <div class="form-group"><label>🔧 Serviço</label><select id="servicoSelect" onchange="atualizarPreco()"><option value="">Selecione...</option><option value="1" data-preco="50">Banho Simples - R$ 50</option><option value="2" data-preco="80">Banho e Tosa - R$ 80</option><option value="3" data-preco="70">Tosa Completa - R$ 70</option><option value="4" data-preco="60">Hidratação - R$ 60</option><option value="5" data-preco="120">Consulta Vet - R$ 120</option></select></div>
+                    <div class="form-group"><label>💰 Valor</label><div class="valor-display" id="valorServico">R$ 0,00</div></div>
+                    <div class="form-group"><label>📅 Data</label><input type="date" id="dataAgendamento" onchange="verificarHorario()"></div>
+                    <div class="form-group"><label>⏰ Hora</label><select id="horaAgendamento" onchange="verificarHorario()"><option value="">Selecione...</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></div>
+                    <div class="form-group full"><label>📍 Endereço</label><input type="text" id="enderecoAgendamento" placeholder="Seu endereço completo"></div>
+                    <div class="form-group full"><label>📝 Observações</label><textarea id="observacoes" rows="2" placeholder="Alguma observação?"></textarea></div>
                 </div>
                 <div class="disponibilidade" id="msgDisponibilidade"></div>
                 <button class="btn-agendar" onclick="realizarAgendamento()">🐾 Agendar Agora</button>
             </div>
         </section>
         
-        <!-- MEUS AGENDAMENTOS -->
         <section id="cliente-agendamentos" class="cliente-section">
             <h1 class="page-title">📋 Meus Agendamentos</h1>
             <div id="listaAgendamentos"><div class="vazio">📅 Nenhum agendamento ainda</div></div>
         </section>
         
-        <!-- PRODUTOS -->
         <section id="cliente-produtos" class="cliente-section">
             <h1 class="page-title">🛍️ Produtos</h1>
             <div class="produtos-grid" id="listaProdutos"></div>
         </section>
         
-        <!-- PERFIL -->
         <section id="cliente-perfil" class="cliente-section">
             <h1 class="page-title">👤 Meu Perfil</h1>
-            <div class="glass-card">
-                <div class="perfil-grid" id="perfilInfo"></div>
-            </div>
+            <div class="glass-card"><div class="perfil-grid" id="perfilInfo"></div></div>
         </section>
     </main>
 </div>
@@ -1131,62 +890,59 @@
 if (typeof VANTA !== 'undefined') {
     VANTA.NET({
         el: "#vanta-bg",
-        mouseControls: true,
-        touchControls: true,
-        color: 0xf093fb,
-        backgroundColor: 0x06060d,
-        points: 6,
-        maxDistance: 16,
-        spacing: 14
+        mouseControls: true, touchControls: true,
+        color: 0xf093fb, backgroundColor: 0x06060d,
+        points: 6, maxDistance: 16, spacing: 14
     });
 }
 
-// ============ BANCO DE DADOS ============
-var BANCO = {
-    agendamentos: [
-        { id:1, cliente_nome:'Maria Silva', pet_nome:'Rex', pet_tipo:'Cachorro', servico_nome:'Banho Simples', data_agendamento:'2024-12-20', hora_agendamento:'09:00', valor_total:50, status:'confirmado', endereco_entrega:'Rua A, 123' },
-        { id:2, cliente_nome:'João Pedro', pet_nome:'Mimi', pet_tipo:'Gato', servico_nome:'Tosa Completa', data_agendamento:'2024-12-20', hora_agendamento:'14:00', valor_total:70, status:'pendente', endereco_entrega:'Av B, 456' }
-    ],
-    clientes: [
-        { id:1, nome:'Maria Silva', email:'maria@email.com', telefone:'(11) 1111-1111', bairro:'Centro', created_at:'2024-01-15' },
-        { id:2, nome:'João Pedro', email:'joao@email.com', telefone:'(11) 2222-2222', bairro:'Vila Nova', created_at:'2024-03-20' }
-    ],
-    vendas: [
-        { id:1, cliente_nome:'Maria Silva', item_nome:'Banho Simples', tipo:'servico', valor_total:50, status_pagamento:'pago', data_venda:'2024-12-20' }
-    ]
-};
+// ============ BANCO DE DADOS (localStorage - SALVA TUDO!) ============
+function carregarBanco() {
+    var dadosSalvos = localStorage.getItem('petshop_banco_dados');
+    if (dadosSalvos) {
+        return JSON.parse(dadosSalvos);
+    }
+    // Dados iniciais
+    var inicial = {
+        agendamentos: [
+            { id:1, cliente_nome:'Maria Silva', pet_nome:'Rex', pet_tipo:'Cachorro', servico_nome:'Banho Simples', data_agendamento:'2024-12-20', hora_agendamento:'09:00', valor_total:50, status:'confirmado', endereco_entrega:'Rua A, 123' }
+        ],
+        clientes: [
+            { id:1, nome:'Maria Silva', email:'maria@email.com', telefone:'(11) 1111-1111', bairro:'Centro' }
+        ],
+        vendas: [
+            { id:1, cliente_nome:'Maria Silva', item_nome:'Banho Simples', tipo:'servico', valor_total:50, status_pagamento:'pago', data_venda:'2024-12-20' }
+        ]
+    };
+    localStorage.setItem('petshop_banco_dados', JSON.stringify(inicial));
+    return inicial;
+}
 
+var BANCO = carregarBanco();
 var usuarioAtual = null;
+
+// Salvar banco sempre que mudar
+function salvarBanco() {
+    localStorage.setItem('petshop_banco_dados', JSON.stringify(BANCO));
+}
 
 // ============ MOBILE MENU ============
 function toggleMobileMenu() {
-    var nav = document.getElementById('mobileNav');
-    if (nav.classList.contains('open')) {
-        nav.classList.remove('open');
-    } else {
-        nav.classList.add('open');
-    }
+    document.getElementById('mobileNav').classList.toggle('open');
 }
 
 function toggleMobileMenuCliente() {
-    var nav = document.getElementById('mobileNavCliente');
-    if (nav.classList.contains('open')) {
-        nav.classList.remove('open');
-    } else {
-        nav.classList.add('open');
-    }
+    document.getElementById('mobileNavCliente').classList.toggle('open');
 }
 
 // ============ TABS ============
 function mudarTab(tab) {
     var tabs = document.querySelectorAll('.tab');
     var contents = document.querySelectorAll('.tab-content');
-    
     for (var i = 0; i < tabs.length; i++) {
         tabs[i].classList.remove('active');
         contents[i].classList.remove('active');
     }
-    
     if (tab === 'login') {
         tabs[0].classList.add('active');
         document.getElementById('tab-login').classList.add('active');
@@ -1206,16 +962,15 @@ function mostrarMsg(id, texto, tipo) {
 // ============ LOGIN ============
 function loginSubmit(event) {
     event.preventDefault();
-    
     var email = document.getElementById('loginEmail').value.trim();
     var senha = document.getElementById('loginSenha').value.trim();
     
     if (!email || !senha) {
-        mostrarMsg('msgLogin', '⚠️ Preencha todos os campos!', 'error');
+        mostrarMsg('msgLogin', '⚠️ Preencha os campos!', 'error');
         return false;
     }
     
-    if (email === 'admin@petshop.com' && senha === 'admin123') {
+    if (email === 'admin' && senha === '123') {
         usuarioAtual = { nome: 'Administrador', email: email, tipo: 'admin' };
         mostrarMsg('msgLogin', '✅ Login Admin!', 'success');
         setTimeout(function() { abrirAdmin(); }, 500);
@@ -1224,13 +979,11 @@ function loginSubmit(event) {
         mostrarMsg('msgLogin', '✅ Login Cliente!', 'success');
         setTimeout(function() { abrirCliente(); }, 500);
     }
-    
     return false;
 }
 
 function cadastroSubmit(event) {
     event.preventDefault();
-    
     var nome = document.getElementById('cadNome').value.trim();
     var email = document.getElementById('cadEmail').value.trim();
     var tel = document.getElementById('cadTelefone').value.trim();
@@ -1243,16 +996,12 @@ function cadastroSubmit(event) {
         return false;
     }
     
-    BANCO.clientes.push({
-        id: BANCO.clientes.length + 1,
-        nome: nome, email: email, telefone: tel, bairro: bairro,
-        created_at: new Date().toISOString().split('T')[0]
-    });
+    BANCO.clientes.push({ id: BANCO.clientes.length + 1, nome: nome, email: email, telefone: tel, bairro: bairro });
+    salvarBanco();
     
     usuarioAtual = { nome: nome, email: email, tipo: 'cliente', telefone: tel, endereco: end, bairro: bairro };
     mostrarMsg('msgCadastro', '✅ Cadastro realizado!', 'success');
     setTimeout(function() { abrirCliente(); }, 500);
-    
     return false;
 }
 
@@ -1263,6 +1012,7 @@ function abrirAdmin() {
     document.getElementById('clienteScreen').style.display = 'none';
     document.getElementById('adminAvatar').textContent = 'A';
     document.getElementById('adminName').textContent = 'Admin';
+    BANCO = carregarBanco(); // RECARREGAR DO LOCALSTORAGE
     atualizarStats();
     carregarDashboard();
 }
@@ -1273,6 +1023,7 @@ function abrirCliente() {
     document.getElementById('clienteScreen').style.display = 'block';
     document.getElementById('clienteAvatar').textContent = usuarioAtual.nome.charAt(0).toUpperCase();
     document.getElementById('clienteName').textContent = usuarioAtual.nome;
+    BANCO = carregarBanco(); // RECARREGAR DO LOCALSTORAGE
     carregarProdutos();
 }
 
@@ -1283,25 +1034,19 @@ function voltarLogin() {
     document.getElementById('clienteScreen').style.display = 'none';
     document.getElementById('loginEmail').value = '';
     document.getElementById('loginSenha').value = '';
-    // Fechar menus mobile
-    var navAdmin = document.getElementById('mobileNav');
-    var navCliente = document.getElementById('mobileNavCliente');
-    if (navAdmin) navAdmin.classList.remove('open');
-    if (navCliente) navCliente.classList.remove('open');
 }
 
 function atualizarStats() {
     var totalFat = 0;
     for (var i = 0; i < BANCO.agendamentos.length; i++) { totalFat += BANCO.agendamentos[i].valor_total; }
     for (var i = 0; i < BANCO.vendas.length; i++) { totalFat += BANCO.vendas[i].valor_total; }
-    
     document.getElementById('totalFaturamento').textContent = 'R$ ' + totalFat.toFixed(2);
     document.getElementById('totalClientes').textContent = BANCO.clientes.length;
     document.getElementById('totalAgendamentos').textContent = BANCO.agendamentos.length;
     document.getElementById('totalVendas').textContent = BANCO.vendas.length;
 }
 
-// ============ ADMIN NAV (DESKTOP) ============
+// ============ ADMIN NAV ============
 function adminNav(pagina, btn) {
     var sections = document.querySelectorAll('#adminScreen .section');
     for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
@@ -1310,11 +1055,9 @@ function adminNav(pagina, btn) {
     var items = document.querySelectorAll('#adminScreen .sidebar .nav-item');
     for (var i = 0; i < items.length; i++) { items[i].classList.remove('active'); }
     if (btn) btn.classList.add('active');
-    
     carregarPaginaAdmin(pagina);
 }
 
-// ============ ADMIN NAV (MOBILE) ============
 function adminNavMobile(pagina, btn) {
     var sections = document.querySelectorAll('#adminScreen .section');
     for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
@@ -1323,10 +1066,7 @@ function adminNavMobile(pagina, btn) {
     var items = document.querySelectorAll('#adminScreen .mobile-nav-btn');
     for (var i = 0; i < items.length; i++) { items[i].classList.remove('active'); }
     if (btn) btn.classList.add('active');
-    
-    // Fechar menu
     document.getElementById('mobileNav').classList.remove('open');
-    
     carregarPaginaAdmin(pagina);
 }
 
@@ -1346,7 +1086,7 @@ function carregarPaginaAdmin(pagina) {
 
 function preencherTabela(idTabela, array, campos) {
     var html = '';
-    if (array.length === 0) {
+    if (!array || array.length === 0) {
         html = '<tr><td colspan="' + campos.length + '" class="vazio">Nenhum registro</td></tr>';
     } else {
         for (var i = 0; i < array.length; i++) {
@@ -1354,7 +1094,7 @@ function preencherTabela(idTabela, array, campos) {
             html += '<tr>';
             for (var j = 0; j < campos.length; j++) {
                 var campo = campos[j];
-                var valor = item[campo] || '-';
+                var valor = item[campo] !== undefined ? item[campo] : '-';
                 if (campo === 'valor_total' || campo === 'preco') {
                     valor = '<span class="text-pink">R$ ' + parseFloat(valor).toFixed(2) + '</span>';
                 }
@@ -1398,42 +1138,9 @@ function carregarDashboard() {
             chart.timeScale().fitContent();
         }
     }, 500);
-    
-    setTimeout(function() {
-        var barEl = document.getElementById('chart-barras');
-        if (barEl && typeof ApexCharts !== 'undefined') {
-            barEl.innerHTML = '';
-            new ApexCharts(barEl, {
-                chart: { type: 'bar', height: window.innerWidth < 768 ? 250 : 300, background: 'transparent', toolbar: { show: false } },
-                series: [{ data: [4500, 3200, 2800, 2100, 1500] }],
-                xaxis: { categories: ['Banho','Tosa','Consulta','Hidratação','Outros'] },
-                colors: ['#f093fb','#f5576c','#4facfe','#4caf50','#ffd700'],
-                plotOptions: { bar: { borderRadius: 8, distributed: true } },
-                dataLabels: { enabled: true, formatter: function(v) { return 'R$ ' + v; }, style: { fontSize: '10px' } },
-                tooltip: { theme: 'dark' },
-                legend: { show: false }
-            }).render();
-        }
-    }, 500);
-    
-    setTimeout(function() {
-        var donutEl = document.getElementById('chart-donut');
-        if (donutEl && typeof ApexCharts !== 'undefined') {
-            donutEl.innerHTML = '';
-            new ApexCharts(donutEl, {
-                chart: { type: 'donut', height: window.innerWidth < 768 ? 250 : 300, background: 'transparent' },
-                series: [45, 20, 30, 5],
-                labels: ['Confirmados','Pendentes','Concluídos','Cancelados'],
-                colors: ['#4caf50','#ffc107','#4facfe','#f44336'],
-                stroke: { width: 3, colors: ['#0f0f1a'] },
-                legend: { position: 'bottom', labels: { colors: 'rgba(255,255,255,0.7)' }, fontSize: '10px' },
-                tooltip: { theme: 'dark' }
-            }).render();
-        }
-    }, 500);
 }
 
-// ============ CLIENTE NAV (DESKTOP) ============
+// ============ CLIENTE ============
 function clienteNav(pagina, btn) {
     var sections = document.querySelectorAll('#clienteScreen .cliente-section');
     for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
@@ -1442,11 +1149,9 @@ function clienteNav(pagina, btn) {
     var items = document.querySelectorAll('#clienteScreen .sidebar .nav-item');
     for (var i = 0; i < items.length; i++) { items[i].classList.remove('active'); }
     if (btn) btn.classList.add('active');
-    
     carregarPaginaCliente(pagina);
 }
 
-// ============ CLIENTE NAV (MOBILE) ============
 function clienteNavMobile(pagina, btn) {
     var sections = document.querySelectorAll('#clienteScreen .cliente-section');
     for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
@@ -1455,10 +1160,7 @@ function clienteNavMobile(pagina, btn) {
     var items = document.querySelectorAll('#clienteScreen .mobile-nav-btn');
     for (var i = 0; i < items.length; i++) { items[i].classList.remove('active'); }
     if (btn) btn.classList.add('active');
-    
-    // Fechar menu
     document.getElementById('mobileNavCliente').classList.remove('open');
-    
     carregarPaginaCliente(pagina);
 }
 
@@ -1516,8 +1218,11 @@ function realizarAgendamento() {
         status_pagamento: 'pendente', data_venda: data
     });
     
-    mostrarToast('✅ Agendamento realizado!', 'success');
+    salvarBanco(); // SALVAR NO LOCALSTORAGE!
     
+    mostrarToast('✅ Agendamento salvo!', 'success');
+    
+    // Limpar formulário
     document.getElementById('petNome').value = '';
     document.getElementById('dataAgendamento').value = '';
     document.getElementById('horaAgendamento').value = '';
@@ -1531,6 +1236,8 @@ function realizarAgendamento() {
 }
 
 function carregarMeusAgendamentos() {
+    BANCO = carregarBanco(); // RECARREGAR DADOS SALVOS
+    
     var meus = [];
     for (var i = BANCO.agendamentos.length - 1; i >= 0; i--) {
         if (BANCO.agendamentos[i].cliente_nome === usuarioAtual.nome) {
@@ -1581,8 +1288,7 @@ function carregarProdutos() {
         var p = produtos[i];
         html += '<div class="produto-card">';
         html += '<div class="produto-img" style="background:linear-gradient(135deg,' + p.cor + ',transparent);">' + p.emoji + '</div>';
-        html += '<div class="produto-info">';
-        html += '<h4>' + p.nome + '</h4><p>' + p.desc + '</p>';
+        html += '<div class="produto-info"><h4>' + p.nome + '</h4><p>' + p.desc + '</p>';
         html += '<div class="produto-preco">R$ ' + p.preco.toFixed(2) + '</div>';
         html += '<button class="btn-comprar" onclick="comprarProduto(\'' + p.nome + '\', ' + p.preco + ')">🛒 Comprar</button>';
         html += '</div></div>';
@@ -1598,6 +1304,7 @@ function comprarProduto(nome, preco) {
         valor_total: preco, status_pagamento: 'pendente',
         data_venda: new Date().toISOString().split('T')[0]
     });
+    salvarBanco();
     mostrarToast('🛒 ' + nome + ' - R$ ' + preco.toFixed(2), 'success');
 }
 
@@ -1606,7 +1313,6 @@ function carregarPerfil() {
     for (var i = 0; i < BANCO.agendamentos.length; i++) {
         if (BANCO.agendamentos[i].cliente_nome === usuarioAtual.nome) total++;
     }
-    
     document.getElementById('perfilInfo').innerHTML =
         '<div class="perfil-item"><label>Nome</label><div class="valor">' + usuarioAtual.nome + '</div></div>' +
         '<div class="perfil-item"><label>Email</label><div class="valor">' + usuarioAtual.email + '</div></div>' +
@@ -1624,10 +1330,10 @@ function mostrarToast(msg, tipo) {
     setTimeout(function() { toast.remove(); }, 3000);
 }
 
-console.log('✅ Pet Shop Pro carregado!');
-console.log('👑 Admin: admin@petshop.com / admin123');
-console.log('👤 Cliente: qualquer email / senha');
-console.log('📱 Responsivo: Mobile + Desktop');
+console.log('✅ Pet Shop Pro - Dados SALVOS no navegador!');
+console.log('👑 Admin: admin / 123');
+console.log('👤 Cliente: qualquer email/senha');
+console.log('💾 localStorage ativo - Agendamentos persistentes!');
 </script>
 
 </body>
