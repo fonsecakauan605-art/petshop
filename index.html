@@ -2,14 +2,14 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐾 Pet Shop Pro - Sistema Completo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🐾 Pet Shop Pro</title>
     
     <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.45.1/dist/apexcharts.min.js"></script>
     <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
@@ -19,7 +19,6 @@
             --pink: #f093fb;
             --red: #f5576c;
             --blue: #4facfe;
-            --green: #00d2ff;
             --border: rgba(255,255,255,0.05);
             --text: rgba(255,255,255,0.5);
             --gradient-1: linear-gradient(135deg, #f093fb, #f5576c);
@@ -33,6 +32,7 @@
             color: #fff;
             min-height: 100vh;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         #vanta-bg {
@@ -51,85 +51,85 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 15px;
         }
 
         .login-card {
             background: rgba(15,15,26,0.95);
             backdrop-filter: blur(30px);
             border: 1px solid var(--border);
-            border-radius: 28px;
-            padding: 45px 40px;
+            border-radius: 24px;
+            padding: 30px 25px;
             width: 100%;
-            max-width: 460px;
+            max-width: 420px;
             box-shadow: 0 30px 70px rgba(0,0,0,0.6);
         }
 
         .login-logo {
-            width: 80px; height: 80px;
-            margin: 0 auto 20px;
+            width: 65px; height: 65px;
+            margin: 0 auto 15px;
             background: var(--gradient-1);
-            border-radius: 22px;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 38px;
+            font-size: 32px;
             animation: floatLogo 3s ease-in-out infinite;
         }
 
         @keyframes floatLogo {
             0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-8px); }
         }
 
         .login-card h1 {
             text-align: center;
-            font-size: 30px;
+            font-size: 26px;
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 5px;
+            margin-bottom: 3px;
         }
 
         .login-card .subtitle {
             text-align: center;
             color: var(--text);
-            font-size: 13px;
-            margin-bottom: 25px;
+            font-size: 12px;
+            margin-bottom: 20px;
         }
 
         .demo-info {
             background: rgba(240,147,251,0.08);
             border: 1px solid rgba(240,147,251,0.2);
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 25px;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 20px;
             text-align: center;
         }
 
-        .demo-info p { font-size: 12px; color: var(--text); margin: 3px 0; }
+        .demo-info p { font-size: 11px; color: var(--text); margin: 2px 0; }
         .demo-info strong { color: #f093fb; font-weight: 700; }
 
         .tabs {
             display: flex;
             background: rgba(255,255,255,0.03);
-            border-radius: 14px;
-            padding: 5px;
-            margin-bottom: 28px;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 22px;
         }
 
         .tab {
             flex: 1;
-            padding: 13px;
+            padding: 11px;
             border: none;
             background: transparent;
             color: var(--text);
             cursor: pointer;
-            border-radius: 12px;
+            border-radius: 10px;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
             transition: all 0.3s;
             font-family: 'Inter', sans-serif;
         }
@@ -147,13 +147,13 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .input-group { margin-bottom: 18px; }
+        .input-group { margin-bottom: 14px; }
 
         .input-group label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: rgba(255,255,255,0.6);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -161,10 +161,10 @@
 
         .input-group input {
             width: 100%;
-            padding: 15px 18px;
+            padding: 13px 15px;
             background: rgba(255,255,255,0.03);
             border: 2px solid var(--border);
-            border-radius: 14px;
+            border-radius: 12px;
             color: #fff;
             font-size: 14px;
             transition: all 0.3s;
@@ -180,30 +180,30 @@
 
         .btn {
             width: 100%;
-            padding: 16px;
+            padding: 14px;
             background: var(--gradient-1);
             color: #fff;
             border: none;
-            border-radius: 14px;
-            font-size: 16px;
+            border-radius: 12px;
+            font-size: 15px;
             font-weight: 800;
             cursor: pointer;
             transition: all 0.3s;
-            margin-top: 10px;
+            margin-top: 8px;
             letter-spacing: 1px;
             text-transform: uppercase;
             font-family: 'Inter', sans-serif;
         }
 
-        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(240,147,251,0.4); }
+        .btn:active { transform: scale(0.98); }
 
         .msg {
-            padding: 12px;
-            border-radius: 12px;
-            margin: 12px 0;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
             text-align: center;
             font-weight: 600;
-            font-size: 13px;
+            font-size: 12px;
             display: none;
         }
 
@@ -211,11 +211,79 @@
         .msg.success { background: rgba(76,175,80,0.15); color: #4caf50; border: 1px solid rgba(76,175,80,0.3); }
         .msg.error { background: rgba(244,67,54,0.15); color: #f44336; border: 1px solid rgba(244,67,54,0.3); }
 
-        /* SIDEBAR */
+        /* ============ APP SCREEN ============ */
         .app-screen { display: none; }
 
+        /* ============ MOBILE HEADER ============ */
+        .mobile-header {
+            display: none;
+            background: rgba(8,8,16,0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .mobile-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-logo {
+            font-size: 18px;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mobile-menu-btn {
+            width: 35px; height: 35px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .mobile-nav.open { display: flex; flex-wrap: wrap; gap: 6px; }
+
+        .mobile-nav-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .mobile-nav-btn.active {
+            background: var(--gradient-1);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* ============ SIDEBAR (DESKTOP) ============ */
         .sidebar {
-            width: 280px;
+            width: 260px;
             background: rgba(8,8,16,0.95);
             backdrop-filter: blur(30px);
             border-right: 1px solid var(--border);
@@ -227,29 +295,29 @@
         }
 
         .sidebar-header {
-            padding: 25px 20px;
+            padding: 22px 18px;
             border-bottom: 1px solid var(--border);
         }
 
         .sidebar-logo {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         .logo-icon-wrap {
-            width: 45px; height: 45px;
+            width: 40px; height: 40px;
             background: var(--gradient-1);
-            border-radius: 14px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 22px;
         }
 
         .logo-text {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
@@ -260,34 +328,35 @@
         .user-mini-card {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 14px;
+            gap: 10px;
+            padding: 12px;
             background: rgba(255,255,255,0.03);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 14px;
         }
 
         .user-avatar {
-            width: 42px; height: 42px;
-            border-radius: 12px;
+            width: 38px; height: 38px;
+            border-radius: 10px;
             background: var(--gradient-1);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 18px;
+            font-size: 16px;
+            flex-shrink: 0;
         }
 
-        .user-name { font-weight: 700; font-size: 13px; }
-        .user-role { font-size: 10px; color: #4caf50; font-weight: 600; }
+        .user-name { font-weight: 700; font-size: 12px; }
+        .user-role { font-size: 9px; color: #4caf50; font-weight: 600; }
 
-        .sidebar-nav { flex: 1; padding: 15px 12px; overflow-y: auto; }
+        .sidebar-nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
 
         .nav-section-title {
-            font-size: 9px;
-            letter-spacing: 3px;
+            font-size: 8px;
+            letter-spacing: 2px;
             color: rgba(255,255,255,0.25);
-            padding: 18px 12px 8px;
+            padding: 15px 10px 6px;
             font-weight: 800;
             text-transform: uppercase;
         }
@@ -295,14 +364,14 @@
         .nav-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 13px 15px;
+            gap: 10px;
+            padding: 11px 13px;
             color: var(--text);
-            border-radius: 14px;
-            margin-bottom: 4px;
+            border-radius: 12px;
+            margin-bottom: 3px;
             cursor: pointer;
             transition: all 0.3s;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             border: 1px solid transparent;
             background: transparent;
@@ -318,42 +387,44 @@
         }
 
         .nav-icon-box {
-            width: 38px; height: 38px;
-            border-radius: 12px;
+            width: 34px; height: 34px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 14px;
             background: rgba(255,255,255,0.04);
+            flex-shrink: 0;
         }
 
         .nav-item.active .nav-icon-box { background: var(--gradient-1); }
 
         .sidebar-footer {
-            padding: 15px 20px;
+            padding: 12px 18px;
             border-top: 1px solid var(--border);
         }
 
         .btn-logout {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             background: rgba(255,71,87,0.08);
             color: #ff4757;
             border: 1px solid rgba(255,71,87,0.2);
-            border-radius: 12px;
+            border-radius: 10px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 12px;
+            font-size: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             font-family: 'Inter', sans-serif;
         }
 
+        /* ============ MAIN CONTENT ============ */
         .main-content {
-            margin-left: 280px;
-            padding: 25px 30px;
+            margin-left: 260px;
+            padding: 20px 25px;
             position: relative;
             z-index: 1;
             min-height: 100vh;
@@ -370,27 +441,28 @@
         }
 
         .page-title {
-            font-size: 30px;
+            font-size: 26px;
             font-weight: 900;
             background: var(--gradient-1);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
+        /* STATS */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
         }
 
         .stat-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 22px;
+            border-radius: 16px;
+            padding: 18px;
         }
 
         .stat-card::before {
@@ -399,62 +471,71 @@
             width: 100%;
             height: 2px;
             background: var(--gradient-1);
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             border-radius: 1px;
         }
 
-        .stat-value { font-size: 30px; font-weight: 900; margin-bottom: 3px; }
-        .stat-label { color: var(--text); font-size: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .stat-value { font-size: 26px; font-weight: 900; margin-bottom: 2px; }
+        .stat-label { color: var(--text); font-size: 9px; text-transform: uppercase; letter-spacing: 2px; }
 
+        /* CHARTS */
         .charts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
         }
 
         .chart-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 22px;
+            border-radius: 16px;
+            padding: 18px;
         }
 
-        .chart-title { font-size: 15px; font-weight: 700; margin-bottom: 15px; }
-        .chart-body { height: 300px; }
+        .chart-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+        .chart-body { height: 280px; }
         .chart-full { grid-column: 1 / -1; }
 
+        /* TABLES */
         .table-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .table-header {
-            padding: 18px 22px;
+            padding: 14px 18px;
             border-bottom: 1px solid var(--border);
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
         }
 
-        table { width: 100%; border-collapse: collapse; }
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
         th {
-            padding: 12px 15px;
+            padding: 10px 12px;
             text-align: left;
             font-size: 9px;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             color: var(--text);
             background: rgba(255,255,255,0.02);
+            white-space: nowrap;
         }
-        td { padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 12px; }
+        td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 11px; white-space: nowrap; }
 
         .badge {
-            padding: 4px 10px;
+            padding: 3px 8px;
             border-radius: 50px;
-            font-size: 9px;
+            font-size: 8px;
             font-weight: 700;
         }
         .badge-success { background: rgba(76,175,80,0.15); color: #4caf50; }
@@ -464,11 +545,11 @@
         .text-pink { color: #f093fb; font-weight: 700; }
 
         /* CLIENTE */
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
         .form-group { display: flex; flex-direction: column; }
         .form-group.full { grid-column: 1 / -1; }
         .form-group label {
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             font-weight: 700;
             font-size: 10px;
             color: var(--text);
@@ -476,10 +557,10 @@
             letter-spacing: 1px;
         }
         .form-group input, .form-group select, .form-group textarea {
-            padding: 12px 15px;
+            padding: 11px 13px;
             background: rgba(255,255,255,0.03);
             border: 2px solid var(--border);
-            border-radius: 12px;
+            border-radius: 10px;
             color: #fff;
             font-size: 13px;
             font-family: 'Inter', sans-serif;
@@ -493,143 +574,170 @@
         .glass-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px;
+            border-radius: 18px;
+            padding: 22px;
         }
 
         .btn-agendar {
             width: 100%;
-            padding: 16px;
+            padding: 14px;
             background: var(--gradient-1);
             color: #fff;
             border: none;
-            border-radius: 14px;
-            font-size: 15px;
+            border-radius: 12px;
+            font-size: 14px;
             font-weight: 800;
             cursor: pointer;
-            margin-top: 15px;
+            margin-top: 12px;
             text-transform: uppercase;
             letter-spacing: 1px;
             font-family: 'Inter', sans-serif;
         }
-        .btn-agendar:hover { transform: translateY(-2px); }
 
         .produtos-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
         }
 
         .produto-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
         }
-        .produto-card:hover { transform: translateY(-5px); border-color: rgba(240,147,251,0.4); }
         .produto-img {
-            height: 150px;
+            height: 130px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 60px;
+            font-size: 50px;
         }
-        .produto-info { padding: 15px; text-align: center; }
-        .produto-info h4 { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
-        .produto-info p { color: var(--text); font-size: 11px; margin-bottom: 8px; }
-        .produto-preco { font-size: 22px; font-weight: 900; color: #f093fb; }
+        .produto-info { padding: 12px; text-align: center; }
+        .produto-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+        .produto-info p { color: var(--text); font-size: 10px; margin-bottom: 6px; }
+        .produto-preco { font-size: 20px; font-weight: 900; color: #f093fb; }
 
         .btn-comprar {
             width: 100%;
-            padding: 10px;
-            margin-top: 10px;
+            padding: 8px;
+            margin-top: 8px;
             background: var(--gradient-1);
             color: #fff;
             border: none;
             border-radius: 50px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 12px;
+            font-size: 11px;
             font-family: 'Inter', sans-serif;
         }
 
         .agendamento-item {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 12px;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .valor-display {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 900;
             color: #f093fb;
             text-align: center;
-            padding: 14px;
+            padding: 12px;
             background: rgba(240,147,251,0.08);
-            border-radius: 12px;
+            border-radius: 10px;
             border: 2px solid rgba(240,147,251,0.2);
         }
 
         .disponibilidade {
-            padding: 12px;
-            border-radius: 12px;
+            padding: 10px;
+            border-radius: 10px;
             text-align: center;
             font-weight: 700;
-            margin: 15px 0;
+            margin: 12px 0;
             display: none;
+            font-size: 12px;
         }
         .disponibilidade.mostrar { display: block; }
         .disponibilidade.ok { background: rgba(76,175,80,0.15); color: #4caf50; }
         .disponibilidade.erro { background: rgba(244,67,54,0.15); color: #f44336; }
 
-        .perfil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .perfil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .perfil-item {
-            padding: 18px;
+            padding: 14px;
             background: rgba(255,255,255,0.03);
-            border-radius: 14px;
+            border-radius: 12px;
             border: 1px solid var(--border);
         }
         .perfil-item label {
             color: var(--text);
-            font-size: 9px;
+            font-size: 8px;
             text-transform: uppercase;
             letter-spacing: 2px;
             font-weight: 700;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             display: block;
         }
-        .perfil-item .valor { font-size: 16px; font-weight: 700; }
+        .perfil-item .valor { font-size: 14px; font-weight: 700; }
 
-        .vazio { text-align: center; padding: 50px; color: var(--text); font-size: 16px; }
+        .vazio { text-align: center; padding: 40px; color: var(--text); font-size: 14px; }
 
         .toast {
             position: fixed;
-            top: 20px; right: 20px;
-            padding: 14px 20px;
-            border-radius: 12px;
+            top: 15px; right: 15px; left: 15px;
+            padding: 12px 18px;
+            border-radius: 10px;
             color: #fff;
             font-weight: 700;
             z-index: 9999;
-            font-size: 13px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            font-size: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 400px;
+            margin: 0 auto;
         }
         .toast-success { background: rgba(76,175,80,0.9); }
         .toast-error { background: rgba(244,67,54,0.9); }
         .toast-info { background: rgba(79,172,254,0.9); }
 
+        /* ============ RESPONSIVO ============ */
         @media (max-width: 768px) {
-            .sidebar { width: 70px; }
-            .sidebar .logo-text, .sidebar .user-name, .sidebar .user-role,
-            .sidebar .nav-item span:not(.nav-icon-box), .sidebar .nav-section-title,
-            .sidebar .btn-logout span { display: none; }
-            .sidebar .nav-item { justify-content: center; padding: 12px; }
-            .main-content { margin-left: 70px; padding: 15px; }
+            .sidebar { display: none; }
+            .mobile-header { display: block; }
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .page-title { font-size: 22px; margin-bottom: 15px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .stat-card { padding: 14px; }
+            .stat-value { font-size: 22px; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .chart-body { height: 250px; }
             .form-grid { grid-template-columns: 1fr; }
+            .produtos-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .produto-img { height: 100px; font-size: 40px; }
+            .produto-info h4 { font-size: 12px; }
+            .produto-preco { font-size: 16px; }
+            .perfil-grid { grid-template-columns: 1fr 1fr; }
+            .agendamento-item { flex-direction: column; text-align: center; }
+            .login-card { padding: 22px 18px; }
+            .login-logo { width: 55px; height: 55px; font-size: 28px; }
+            .login-card h1 { font-size: 22px; }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .produtos-grid { grid-template-columns: 1fr; }
+            .perfil-grid { grid-template-columns: 1fr; }
+            .mobile-nav-btn { font-size: 10px; padding: 6px 10px; }
         }
     </style>
 </head>
@@ -659,26 +767,26 @@
             <form id="formLogin" onsubmit="return loginSubmit(event)">
                 <div class="input-group">
                     <label>📧 Email</label>
-                    <input type="email" id="loginEmail" placeholder="admin@petshop.com" required>
+                    <input type="email" id="loginEmail" placeholder="admin@petshop.com" required autocomplete="email">
                 </div>
                 <div class="input-group">
                     <label>🔒 Senha</label>
                     <input type="password" id="loginSenha" placeholder="Digite a senha" required>
                 </div>
                 <div id="msgLogin" class="msg"></div>
-                <button type="submit" class="btn">Entrar no Sistema</button>
+                <button type="submit" class="btn">Entrar</button>
             </form>
         </div>
         
         <div id="tab-register" class="tab-content">
             <form id="formCadastro" onsubmit="return cadastroSubmit(event)">
                 <div class="input-group">
-                    <label>👤 Nome Completo</label>
-                    <input type="text" id="cadNome" placeholder="Seu nome completo" required>
+                    <label>👤 Nome</label>
+                    <input type="text" id="cadNome" placeholder="Seu nome" required>
                 </div>
                 <div class="input-group">
                     <label>📧 Email</label>
-                    <input type="email" id="cadEmail" placeholder="seu@email.com" required>
+                    <input type="email" id="cadEmail" placeholder="seu@email.com" required autocomplete="email">
                 </div>
                 <div class="input-group">
                     <label>📱 Telefone</label>
@@ -705,6 +813,23 @@
 
 <!-- ============ ADMIN ============ -->
 <div id="adminScreen" class="app-screen">
+    <!-- MOBILE HEADER -->
+    <div class="mobile-header">
+        <div class="mobile-header-top">
+            <span class="mobile-logo">🐾 Pet Shop Pro</span>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <button class="mobile-nav-btn active" onclick="adminNavMobile('dashboard', this)">📊 Dashboard</button>
+            <button class="mobile-nav-btn" onclick="adminNavMobile('agendamentos', this)">📅 Agendamentos</button>
+            <button class="mobile-nav-btn" onclick="adminNavMobile('clientes', this)">👥 Clientes</button>
+            <button class="mobile-nav-btn" onclick="adminNavMobile('servicos', this)">🔧 Serviços</button>
+            <button class="mobile-nav-btn" onclick="adminNavMobile('vendas', this)">💰 Vendas</button>
+            <button class="mobile-nav-btn" onclick="voltarLogin()" style="background:rgba(255,71,87,0.2);color:#ff4757;">🚪 Sair</button>
+        </div>
+    </div>
+
+    <!-- SIDEBAR DESKTOP -->
     <aside class="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
@@ -754,12 +879,13 @@
     </aside>
 
     <main class="main-content">
+        <!-- DASHBOARD -->
         <section id="admin-dashboard" class="section active">
-            <h1 class="page-title">📊 Dashboard Financeiro</h1>
+            <h1 class="page-title">📊 Dashboard</h1>
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-value" style="color:#4caf50;" id="totalFaturamento">R$ 0</div>
-                    <div class="stat-label">Faturamento Total</div>
+                    <div class="stat-label">Faturamento</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="totalClientes">0</div>
@@ -777,8 +903,8 @@
             
             <div class="charts-grid">
                 <div class="chart-card chart-full">
-                    <div class="chart-title">📈 Faturamento Diário</div>
-                    <div class="chart-body" id="chart-velas" style="height:400px;"></div>
+                    <div class="chart-title">📈 Faturamento</div>
+                    <div class="chart-body" id="chart-velas"></div>
                 </div>
             </div>
             
@@ -795,54 +921,68 @@
             
             <div class="table-card">
                 <div class="table-header">📅 Agendamentos Recentes</div>
-                <table>
-                    <thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead>
-                    <tbody id="tabelaAgendamentos"><tr><td colspan="7" class="vazio">Carregando...</td></tr></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead>
+                        <tbody id="tabelaAgendamentos"><tr><td colspan="7" class="vazio">Carregando...</td></tr></tbody>
+                    </table>
+                </div>
             </div>
         </section>
         
+        <!-- AGENDAMENTOS -->
         <section id="admin-agendamentos" class="section">
             <h1 class="page-title">📅 Agendamentos</h1>
             <div class="table-card">
                 <div class="table-header">Todos os Agendamentos</div>
-                <table>
-                    <thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Hora</th><th>Valor</th><th>Status</th></tr></thead>
-                    <tbody id="tabelaTodosAgendamentos"></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>ID</th><th>Cliente</th><th>Pet</th><th>Serviço</th><th>Data</th><th>Hora</th><th>Valor</th><th>Status</th></tr></thead>
+                        <tbody id="tabelaTodosAgendamentos"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
         
+        <!-- CLIENTES -->
         <section id="admin-clientes" class="section">
             <h1 class="page-title">👥 Clientes</h1>
             <div class="table-card">
                 <div class="table-header">Lista de Clientes</div>
-                <table>
-                    <thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Telefone</th><th>Bairro</th></tr></thead>
-                    <tbody id="tabelaClientes"></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Telefone</th><th>Bairro</th></tr></thead>
+                        <tbody id="tabelaClientes"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
         
+        <!-- SERVIÇOS -->
         <section id="admin-servicos" class="section">
             <h1 class="page-title">🔧 Serviços</h1>
             <div class="table-card">
                 <div class="table-header">Serviços Disponíveis</div>
-                <table>
-                    <thead><tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Preço</th><th>Duração</th></tr></thead>
-                    <tbody id="tabelaServicos"></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Preço</th><th>Duração</th></tr></thead>
+                        <tbody id="tabelaServicos"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
         
+        <!-- VENDAS -->
         <section id="admin-vendas" class="section">
             <h1 class="page-title">💰 Vendas</h1>
             <div class="table-card">
                 <div class="table-header">Histórico de Vendas</div>
-                <table>
-                    <thead><tr><th>ID</th><th>Cliente</th><th>Item</th><th>Tipo</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead>
-                    <tbody id="tabelaVendas"></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>ID</th><th>Cliente</th><th>Item</th><th>Tipo</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead>
+                        <tbody id="tabelaVendas"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </main>
@@ -850,6 +990,22 @@
 
 <!-- ============ CLIENTE ============ -->
 <div id="clienteScreen" class="app-screen">
+    <!-- MOBILE HEADER -->
+    <div class="mobile-header">
+        <div class="mobile-header-top">
+            <span class="mobile-logo">🐾 Pet Shop Pro</span>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenuCliente()">☰</button>
+        </div>
+        <div class="mobile-nav" id="mobileNavCliente">
+            <button class="mobile-nav-btn active" onclick="clienteNavMobile('agendar', this)">📅 Agendar</button>
+            <button class="mobile-nav-btn" onclick="clienteNavMobile('agendamentos', this)">📋 Meus</button>
+            <button class="mobile-nav-btn" onclick="clienteNavMobile('produtos', this)">🛍️ Produtos</button>
+            <button class="mobile-nav-btn" onclick="clienteNavMobile('perfil', this)">👤 Perfil</button>
+            <button class="mobile-nav-btn" onclick="voltarLogin()" style="background:rgba(255,71,87,0.2);color:#ff4757;">🚪 Sair</button>
+        </div>
+    </div>
+
+    <!-- SIDEBAR DESKTOP -->
     <aside class="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
@@ -893,6 +1049,7 @@
     </aside>
 
     <main class="main-content">
+        <!-- AGENDAR -->
         <section id="cliente-agendar" class="cliente-section active">
             <h1 class="page-title">📅 Agendar Serviço</h1>
             <div class="glass-card">
@@ -939,7 +1096,7 @@
                     </div>
                     <div class="form-group full">
                         <label>📝 Observações</label>
-                        <textarea id="observacoes" rows="3" placeholder="Alguma observação?"></textarea>
+                        <textarea id="observacoes" rows="2" placeholder="Alguma observação?"></textarea>
                     </div>
                 </div>
                 <div class="disponibilidade" id="msgDisponibilidade"></div>
@@ -947,16 +1104,19 @@
             </div>
         </section>
         
+        <!-- MEUS AGENDAMENTOS -->
         <section id="cliente-agendamentos" class="cliente-section">
             <h1 class="page-title">📋 Meus Agendamentos</h1>
             <div id="listaAgendamentos"><div class="vazio">📅 Nenhum agendamento ainda</div></div>
         </section>
         
+        <!-- PRODUTOS -->
         <section id="cliente-produtos" class="cliente-section">
             <h1 class="page-title">🛍️ Produtos</h1>
             <div class="produtos-grid" id="listaProdutos"></div>
         </section>
         
+        <!-- PERFIL -->
         <section id="cliente-perfil" class="cliente-section">
             <h1 class="page-title">👤 Meu Perfil</h1>
             <div class="glass-card">
@@ -975,14 +1135,14 @@ if (typeof VANTA !== 'undefined') {
         touchControls: true,
         color: 0xf093fb,
         backgroundColor: 0x06060d,
-        points: 8,
-        maxDistance: 18,
+        points: 6,
+        maxDistance: 16,
         spacing: 14
     });
 }
 
 // ============ BANCO DE DADOS ============
-const BANCO = {
+var BANCO = {
     agendamentos: [
         { id:1, cliente_nome:'Maria Silva', pet_nome:'Rex', pet_tipo:'Cachorro', servico_nome:'Banho Simples', data_agendamento:'2024-12-20', hora_agendamento:'09:00', valor_total:50, status:'confirmado', endereco_entrega:'Rua A, 123' },
         { id:2, cliente_nome:'João Pedro', pet_nome:'Mimi', pet_tipo:'Gato', servico_nome:'Tosa Completa', data_agendamento:'2024-12-20', hora_agendamento:'14:00', valor_total:70, status:'pendente', endereco_entrega:'Av B, 456' }
@@ -996,24 +1156,48 @@ const BANCO = {
     ]
 };
 
-let usuarioAtual = null;
+var usuarioAtual = null;
+
+// ============ MOBILE MENU ============
+function toggleMobileMenu() {
+    var nav = document.getElementById('mobileNav');
+    if (nav.classList.contains('open')) {
+        nav.classList.remove('open');
+    } else {
+        nav.classList.add('open');
+    }
+}
+
+function toggleMobileMenuCliente() {
+    var nav = document.getElementById('mobileNavCliente');
+    if (nav.classList.contains('open')) {
+        nav.classList.remove('open');
+    } else {
+        nav.classList.add('open');
+    }
+}
 
 // ============ TABS ============
 function mudarTab(tab) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    var tabs = document.querySelectorAll('.tab');
+    var contents = document.querySelectorAll('.tab-content');
+    
+    for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+        contents[i].classList.remove('active');
+    }
     
     if (tab === 'login') {
-        document.querySelectorAll('.tab')[0].classList.add('active');
+        tabs[0].classList.add('active');
         document.getElementById('tab-login').classList.add('active');
     } else {
-        document.querySelectorAll('.tab')[1].classList.add('active');
+        tabs[1].classList.add('active');
         document.getElementById('tab-register').classList.add('active');
     }
 }
 
 function mostrarMsg(id, texto, tipo) {
-    const el = document.getElementById(id);
+    var el = document.getElementById(id);
     el.textContent = texto;
     el.className = 'msg show ' + tipo;
     setTimeout(function() { el.className = 'msg'; }, 3000);
@@ -1023,10 +1207,8 @@ function mostrarMsg(id, texto, tipo) {
 function loginSubmit(event) {
     event.preventDefault();
     
-    const email = document.getElementById('loginEmail').value.trim();
-    const senha = document.getElementById('loginSenha').value.trim();
-    
-    console.log('Tentando login:', email, senha);
+    var email = document.getElementById('loginEmail').value.trim();
+    var senha = document.getElementById('loginSenha').value.trim();
     
     if (!email || !senha) {
         mostrarMsg('msgLogin', '⚠️ Preencha todos os campos!', 'error');
@@ -1035,12 +1217,12 @@ function loginSubmit(event) {
     
     if (email === 'admin@petshop.com' && senha === 'admin123') {
         usuarioAtual = { nome: 'Administrador', email: email, tipo: 'admin' };
-        mostrarMsg('msgLogin', '✅ Login Admin! Entrando...', 'success');
-        setTimeout(function() { abrirAdmin(); }, 800);
+        mostrarMsg('msgLogin', '✅ Login Admin!', 'success');
+        setTimeout(function() { abrirAdmin(); }, 500);
     } else {
         usuarioAtual = { nome: email.split('@')[0], email: email, tipo: 'cliente', telefone: '', endereco: '', bairro: '' };
-        mostrarMsg('msgLogin', '✅ Login Cliente! Entrando...', 'success');
-        setTimeout(function() { abrirCliente(); }, 800);
+        mostrarMsg('msgLogin', '✅ Login Cliente!', 'success');
+        setTimeout(function() { abrirCliente(); }, 500);
     }
     
     return false;
@@ -1049,40 +1231,33 @@ function loginSubmit(event) {
 function cadastroSubmit(event) {
     event.preventDefault();
     
-    const nome = document.getElementById('cadNome').value.trim();
-    const email = document.getElementById('cadEmail').value.trim();
-    const tel = document.getElementById('cadTelefone').value.trim();
-    const end = document.getElementById('cadEndereco').value.trim();
-    const bairro = document.getElementById('cadBairro').value.trim();
-    const senha = document.getElementById('cadSenha').value.trim();
-    
-    console.log('Tentando cadastro:', nome, email);
+    var nome = document.getElementById('cadNome').value.trim();
+    var email = document.getElementById('cadEmail').value.trim();
+    var tel = document.getElementById('cadTelefone').value.trim();
+    var end = document.getElementById('cadEndereco').value.trim();
+    var bairro = document.getElementById('cadBairro').value.trim();
+    var senha = document.getElementById('cadSenha').value.trim();
     
     if (!nome || !email || !senha) {
         mostrarMsg('msgCadastro', '⚠️ Preencha nome, email e senha!', 'error');
         return false;
     }
     
-    // Adicionar cliente
     BANCO.clientes.push({
         id: BANCO.clientes.length + 1,
-        nome: nome,
-        email: email,
-        telefone: tel,
-        bairro: bairro,
+        nome: nome, email: email, telefone: tel, bairro: bairro,
         created_at: new Date().toISOString().split('T')[0]
     });
     
     usuarioAtual = { nome: nome, email: email, tipo: 'cliente', telefone: tel, endereco: end, bairro: bairro };
-    mostrarMsg('msgCadastro', '✅ Cadastro realizado! Entrando...', 'success');
+    mostrarMsg('msgCadastro', '✅ Cadastro realizado!', 'success');
+    setTimeout(function() { abrirCliente(); }, 500);
     
-    setTimeout(function() { abrirCliente(); }, 800);
     return false;
 }
 
 // ============ ABRIR TELAS ============
 function abrirAdmin() {
-    console.log('Abrindo admin...');
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminScreen').style.display = 'block';
     document.getElementById('clienteScreen').style.display = 'none';
@@ -1093,7 +1268,6 @@ function abrirAdmin() {
 }
 
 function abrirCliente() {
-    console.log('Abrindo cliente...');
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminScreen').style.display = 'none';
     document.getElementById('clienteScreen').style.display = 'block';
@@ -1109,24 +1283,54 @@ function voltarLogin() {
     document.getElementById('clienteScreen').style.display = 'none';
     document.getElementById('loginEmail').value = '';
     document.getElementById('loginSenha').value = '';
+    // Fechar menus mobile
+    var navAdmin = document.getElementById('mobileNav');
+    var navCliente = document.getElementById('mobileNavCliente');
+    if (navAdmin) navAdmin.classList.remove('open');
+    if (navCliente) navCliente.classList.remove('open');
 }
 
 function atualizarStats() {
-    const totalFat = BANCO.agendamentos.reduce(function(s, a) { return s + a.valor_total; }, 0) + BANCO.vendas.reduce(function(s, v) { return s + v.valor_total; }, 0);
+    var totalFat = 0;
+    for (var i = 0; i < BANCO.agendamentos.length; i++) { totalFat += BANCO.agendamentos[i].valor_total; }
+    for (var i = 0; i < BANCO.vendas.length; i++) { totalFat += BANCO.vendas[i].valor_total; }
+    
     document.getElementById('totalFaturamento').textContent = 'R$ ' + totalFat.toFixed(2);
     document.getElementById('totalClientes').textContent = BANCO.clientes.length;
     document.getElementById('totalAgendamentos').textContent = BANCO.agendamentos.length;
     document.getElementById('totalVendas').textContent = BANCO.vendas.length;
 }
 
-// ============ ADMIN NAV ============
+// ============ ADMIN NAV (DESKTOP) ============
 function adminNav(pagina, btn) {
-    document.querySelectorAll('#adminScreen .section').forEach(function(s) { s.classList.remove('active'); });
+    var sections = document.querySelectorAll('#adminScreen .section');
+    for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
     document.getElementById('admin-' + pagina).classList.add('active');
     
-    document.querySelectorAll('#adminScreen .nav-item').forEach(function(b) { b.classList.remove('active'); });
+    var items = document.querySelectorAll('#adminScreen .sidebar .nav-item');
+    for (var i = 0; i < items.length; i++) { items[i].classList.remove('active'); }
     if (btn) btn.classList.add('active');
     
+    carregarPaginaAdmin(pagina);
+}
+
+// ============ ADMIN NAV (MOBILE) ============
+function adminNavMobile(pagina, btn) {
+    var sections = document.querySelectorAll('#adminScreen .section');
+    for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
+    document.getElementById('admin-' + pagina).classList.add('active');
+    
+    var items = document.querySelectorAll('#adminScreen .mobile-nav-btn');
+    for (var i = 0; i < items.length; i++) { items[i].classList.remove('active'); }
+    if (btn) btn.classList.add('active');
+    
+    // Fechar menu
+    document.getElementById('mobileNav').classList.remove('open');
+    
+    carregarPaginaAdmin(pagina);
+}
+
+function carregarPaginaAdmin(pagina) {
     if (pagina === 'dashboard') { atualizarStats(); carregarDashboard(); }
     if (pagina === 'agendamentos') preencherTabela('tabelaTodosAgendamentos', BANCO.agendamentos, ['id','cliente_nome','pet_nome','servico_nome','data_agendamento','hora_agendamento','valor_total','status']);
     if (pagina === 'clientes') preencherTabela('tabelaClientes', BANCO.clientes, ['id','nome','email','telefone','bairro']);
@@ -1145,9 +1349,11 @@ function preencherTabela(idTabela, array, campos) {
     if (array.length === 0) {
         html = '<tr><td colspan="' + campos.length + '" class="vazio">Nenhum registro</td></tr>';
     } else {
-        array.forEach(function(item) {
+        for (var i = 0; i < array.length; i++) {
+            var item = array[i];
             html += '<tr>';
-            campos.forEach(function(campo) {
+            for (var j = 0; j < campos.length; j++) {
+                var campo = campos[j];
                 var valor = item[campo] || '-';
                 if (campo === 'valor_total' || campo === 'preco') {
                     valor = '<span class="text-pink">R$ ' + parseFloat(valor).toFixed(2) + '</span>';
@@ -1160,9 +1366,9 @@ function preencherTabela(idTabela, array, campos) {
                     valor = '<span class="badge badge-' + cls + '">' + valor + '</span>';
                 }
                 html += '<td>' + valor + '</td>';
-            });
+            }
             html += '</tr>';
-        });
+        }
     }
     document.getElementById(idTabela).innerHTML = html;
 }
@@ -1177,7 +1383,8 @@ function carregarDashboard() {
             velasEl.innerHTML = '';
             var chart = LightweightCharts.createChart(velasEl, {
                 layout: { background: { type: 'solid', color: 'transparent' }, textColor: 'rgba(255,255,255,0.4)' },
-                grid: { vertLines: { color: 'rgba(255,255,255,0.04)' }, horzLines: { color: 'rgba(255,255,255,0.04)' } }
+                grid: { vertLines: { color: 'rgba(255,255,255,0.04)' }, horzLines: { color: 'rgba(255,255,255,0.04)' } },
+                height: window.innerWidth < 768 ? 250 : 400
             });
             var cs = chart.addCandlestickSeries({ upColor: '#4caf50', downColor: '#f44336', borderDownColor: '#f44336', borderUpColor: '#4caf50', wickDownColor: '#f44336', wickUpColor: '#4caf50' });
             var data = [];
@@ -1197,12 +1404,12 @@ function carregarDashboard() {
         if (barEl && typeof ApexCharts !== 'undefined') {
             barEl.innerHTML = '';
             new ApexCharts(barEl, {
-                chart: { type: 'bar', height: 300, background: 'transparent', toolbar: { show: false } },
+                chart: { type: 'bar', height: window.innerWidth < 768 ? 250 : 300, background: 'transparent', toolbar: { show: false } },
                 series: [{ data: [4500, 3200, 2800, 2100, 1500] }],
                 xaxis: { categories: ['Banho','Tosa','Consulta','Hidratação','Outros'] },
                 colors: ['#f093fb','#f5576c','#4facfe','#4caf50','#ffd700'],
                 plotOptions: { bar: { borderRadius: 8, distributed: true } },
-                dataLabels: { enabled: true, formatter: function(v) { return 'R$ ' + v; } },
+                dataLabels: { enabled: true, formatter: function(v) { return 'R$ ' + v; }, style: { fontSize: '10px' } },
                 tooltip: { theme: 'dark' },
                 legend: { show: false }
             }).render();
@@ -1214,26 +1421,48 @@ function carregarDashboard() {
         if (donutEl && typeof ApexCharts !== 'undefined') {
             donutEl.innerHTML = '';
             new ApexCharts(donutEl, {
-                chart: { type: 'donut', height: 300, background: 'transparent' },
+                chart: { type: 'donut', height: window.innerWidth < 768 ? 250 : 300, background: 'transparent' },
                 series: [45, 20, 30, 5],
                 labels: ['Confirmados','Pendentes','Concluídos','Cancelados'],
                 colors: ['#4caf50','#ffc107','#4facfe','#f44336'],
                 stroke: { width: 3, colors: ['#0f0f1a'] },
-                legend: { position: 'bottom', labels: { colors: 'rgba(255,255,255,0.7)' } },
+                legend: { position: 'bottom', labels: { colors: 'rgba(255,255,255,0.7)' }, fontSize: '10px' },
                 tooltip: { theme: 'dark' }
             }).render();
         }
     }, 500);
 }
 
-// ============ CLIENTE ============
+// ============ CLIENTE NAV (DESKTOP) ============
 function clienteNav(pagina, btn) {
-    document.querySelectorAll('#clienteScreen .cliente-section').forEach(function(s) { s.classList.remove('active'); });
+    var sections = document.querySelectorAll('#clienteScreen .cliente-section');
+    for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
     document.getElementById('cliente-' + pagina).classList.add('active');
     
-    document.querySelectorAll('#clienteScreen .nav-item').forEach(function(b) { b.classList.remove('active'); });
+    var items = document.querySelectorAll('#clienteScreen .sidebar .nav-item');
+    for (var i = 0; i < items.length; i++) { items[i].classList.remove('active'); }
     if (btn) btn.classList.add('active');
     
+    carregarPaginaCliente(pagina);
+}
+
+// ============ CLIENTE NAV (MOBILE) ============
+function clienteNavMobile(pagina, btn) {
+    var sections = document.querySelectorAll('#clienteScreen .cliente-section');
+    for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
+    document.getElementById('cliente-' + pagina).classList.add('active');
+    
+    var items = document.querySelectorAll('#clienteScreen .mobile-nav-btn');
+    for (var i = 0; i < items.length; i++) { items[i].classList.remove('active'); }
+    if (btn) btn.classList.add('active');
+    
+    // Fechar menu
+    document.getElementById('mobileNavCliente').classList.remove('open');
+    
+    carregarPaginaCliente(pagina);
+}
+
+function carregarPaginaCliente(pagina) {
     if (pagina === 'agendamentos') carregarMeusAgendamentos();
     if (pagina === 'produtos') carregarProdutos();
     if (pagina === 'perfil') carregarPerfil();
@@ -1251,7 +1480,7 @@ function verificarHorario() {
     var msg = document.getElementById('msgDisponibilidade');
     if (!data || !hora) { msg.className = 'disponibilidade'; return; }
     msg.className = 'disponibilidade mostrar ok';
-    msg.textContent = '✅ Horário disponível! (Demo)';
+    msg.textContent = '✅ Horário disponível!';
 }
 
 function realizarAgendamento() {
@@ -1271,14 +1500,11 @@ function realizarAgendamento() {
     var novo = {
         id: BANCO.agendamentos.length + 1,
         cliente_nome: usuarioAtual.nome,
-        pet_nome: nome,
-        pet_tipo: tipo,
+        pet_nome: nome, pet_tipo: tipo,
         servico_nome: opt.text.split(' - ')[0],
-        data_agendamento: data,
-        hora_agendamento: hora,
+        data_agendamento: data, hora_agendamento: hora,
         valor_total: parseFloat(opt.dataset.preco),
-        status: 'pendente',
-        endereco_entrega: end
+        status: 'pendente', endereco_entrega: end
     };
     
     BANCO.agendamentos.push(novo);
@@ -1286,15 +1512,12 @@ function realizarAgendamento() {
         id: BANCO.vendas.length + 1,
         cliente_nome: usuarioAtual.nome,
         item_nome: novo.servico_nome,
-        tipo: 'servico',
-        valor_total: novo.valor_total,
-        status_pagamento: 'pendente',
-        data_venda: data
+        tipo: 'servico', valor_total: novo.valor_total,
+        status_pagamento: 'pendente', data_venda: data
     });
     
     mostrarToast('✅ Agendamento realizado!', 'success');
     
-    // Limpar
     document.getElementById('petNome').value = '';
     document.getElementById('dataAgendamento').value = '';
     document.getElementById('horaAgendamento').value = '';
@@ -1308,16 +1531,22 @@ function realizarAgendamento() {
 }
 
 function carregarMeusAgendamentos() {
-    var meus = BANCO.agendamentos.filter(function(a) { return a.cliente_nome === usuarioAtual.nome; }).reverse();
-    var container = document.getElementById('listaAgendamentos');
+    var meus = [];
+    for (var i = BANCO.agendamentos.length - 1; i >= 0; i--) {
+        if (BANCO.agendamentos[i].cliente_nome === usuarioAtual.nome) {
+            meus.push(BANCO.agendamentos[i]);
+        }
+    }
     
+    var container = document.getElementById('listaAgendamentos');
     if (meus.length === 0) {
         container.innerHTML = '<div class="vazio">📅 Nenhum agendamento ainda</div>';
         return;
     }
     
     var html = '';
-    meus.forEach(function(a) {
+    for (var i = 0; i < meus.length; i++) {
+        var a = meus[i];
         var statusCls = 'info';
         if (a.status === 'confirmado') statusCls = 'success';
         else if (a.status === 'pendente') statusCls = 'warning';
@@ -1329,11 +1558,11 @@ function carregarMeusAgendamentos() {
         html += '<p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📋 ' + a.servico_nome + '</p>';
         html += '<p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📅 ' + a.data_agendamento.split('-').reverse().join('/') + ' às ' + a.hora_agendamento + '</p>';
         html += '<p style="color:rgba(255,255,255,0.6);margin-bottom:3px;">📍 ' + a.endereco_entrega + '</p>';
-        html += '<p style="color:#f093fb;font-weight:700;font-size:18px;">💰 R$ ' + a.valor_total.toFixed(2) + '</p>';
+        html += '<p style="color:#f093fb;font-weight:700;font-size:16px;">💰 R$ ' + a.valor_total.toFixed(2) + '</p>';
         html += '</div>';
         html += '<span class="badge badge-' + statusCls + '">' + a.status + '</span>';
         html += '</div>';
-    });
+    }
     container.innerHTML = html;
 }
 
@@ -1348,16 +1577,16 @@ function carregarProdutos() {
     ];
     
     var html = '';
-    produtos.forEach(function(p) {
+    for (var i = 0; i < produtos.length; i++) {
+        var p = produtos[i];
         html += '<div class="produto-card">';
         html += '<div class="produto-img" style="background:linear-gradient(135deg,' + p.cor + ',transparent);">' + p.emoji + '</div>';
         html += '<div class="produto-info">';
-        html += '<h4>' + p.nome + '</h4>';
-        html += '<p>' + p.desc + '</p>';
+        html += '<h4>' + p.nome + '</h4><p>' + p.desc + '</p>';
         html += '<div class="produto-preco">R$ ' + p.preco.toFixed(2) + '</div>';
         html += '<button class="btn-comprar" onclick="comprarProduto(\'' + p.nome + '\', ' + p.preco + ')">🛒 Comprar</button>';
         html += '</div></div>';
-    });
+    }
     document.getElementById('listaProdutos').innerHTML = html;
 }
 
@@ -1365,17 +1594,19 @@ function comprarProduto(nome, preco) {
     BANCO.vendas.push({
         id: BANCO.vendas.length + 1,
         cliente_nome: usuarioAtual.nome,
-        item_nome: nome,
-        tipo: 'produto',
-        valor_total: preco,
-        status_pagamento: 'pendente',
+        item_nome: nome, tipo: 'produto',
+        valor_total: preco, status_pagamento: 'pendente',
         data_venda: new Date().toISOString().split('T')[0]
     });
     mostrarToast('🛒 ' + nome + ' - R$ ' + preco.toFixed(2), 'success');
 }
 
 function carregarPerfil() {
-    var total = BANCO.agendamentos.filter(function(a) { return a.cliente_nome === usuarioAtual.nome; }).length;
+    var total = 0;
+    for (var i = 0; i < BANCO.agendamentos.length; i++) {
+        if (BANCO.agendamentos[i].cliente_nome === usuarioAtual.nome) total++;
+    }
+    
     document.getElementById('perfilInfo').innerHTML =
         '<div class="perfil-item"><label>Nome</label><div class="valor">' + usuarioAtual.nome + '</div></div>' +
         '<div class="perfil-item"><label>Email</label><div class="valor">' + usuarioAtual.email + '</div></div>' +
@@ -1393,10 +1624,10 @@ function mostrarToast(msg, tipo) {
     setTimeout(function() { toast.remove(); }, 3000);
 }
 
-// ============ INICIAR ============
 console.log('✅ Pet Shop Pro carregado!');
 console.log('👑 Admin: admin@petshop.com / admin123');
 console.log('👤 Cliente: qualquer email / senha');
+console.log('📱 Responsivo: Mobile + Desktop');
 </script>
 
 </body>
